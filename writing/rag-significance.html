@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My RAG retriever passed a significance test. Here is what that does and does not prove · Kareem Waly</title>
+<meta name="description" content="A hybrid retriever beat BM25 by 13.7% MAP with p < 0.001 on held-out queries. The whole gain came from one of three query types, and the other two were at chance for every method.">
+<meta name="author" content="Kareem Waly">
+<link rel="canonical" href="https://kareemindata.github.io/writing/rag-significance.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My RAG retriever passed a significance test. Here is what that does and does not prove">
+<meta property="og:description" content="+13.7% MAP over BM25, p < 0.001 on held-out queries. Then I broke the number down by query type.">
+<meta property="og:url" content="https://kareemindata.github.io/writing/rag-significance.html">
+<meta property="og:image" content="https://kareemindata.github.io/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5f7fa;--text:#0f1b2d;--text2:#4a5568;--muted:#6b7280;--border:#e3e8ef;--accent:#1f4e9a;--warn:#b45309;--track:rgba(15,27,45,.08)}
+[data-theme="dark"]{--bg:#0b1120;--bg2:#111a2e;--text:#e0e6f0;--text2:#a3adc2;--muted:#7c879c;--border:#223049;--accent:#7aa2f7;--warn:#fbbf24;--track:rgba(148,163,184,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 1.06rem/1.75 'DM Sans',system-ui,sans-serif}
+.top{max-width:720px;margin:0 auto;padding:1.4rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.top a{color:var(--text2);text-decoration:none}
+.top a:hover{color:var(--accent)}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--text)!important}
+article{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.kicker{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+h1{font-family:'Playfair Display',serif;font-size:2.3rem;line-height:1.2;margin-bottom:.8rem}
+.meta{color:var(--muted);font-size:.88rem;margin-bottom:2.2rem}
+h2{font-size:1.3rem;font-weight:700;margin:2.2rem 0 .7rem}
+p{margin-bottom:1.1rem;color:var(--text)}
+ul,ol{margin:0 0 1.1rem 1.3rem}
+li{margin-bottom:.4rem}
+strong{font-weight:600}
+code{font:.88em 'JetBrains Mono',monospace;background:var(--bg2);padding:.1rem .35rem;border-radius:4px;overflow-wrap:anywhere}
+.lead{font-size:1.18rem;color:var(--text2)}
+figure{margin:1.8rem 0;padding:1.3rem 1.4rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:.7rem;line-height:1.55}
+figure svg{display:block;width:100%;height:auto}
+.c-lab{fill:var(--text2);font:500 12px 'DM Sans',sans-serif}
+.c-val{fill:var(--text);font:600 12px 'JetBrains Mono',monospace}
+.c-head{fill:var(--muted);font:600 10px 'JetBrains Mono',monospace;letter-spacing:1.5px}
+.c-track{fill:var(--track)}
+.c-base{fill:var(--muted)}
+.c-hyb{fill:var(--accent)}
+.c-chance{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:3 3}
+.c-ctext{fill:var(--warn);font:600 10px 'JetBrains Mono',monospace}
+table{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--border)}
+th{font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:'JetBrains Mono',monospace;font-size:.88rem;white-space:nowrap}
+.tbl{overflow-x:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}
+.split div{border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;font-size:.95rem}
+.split b{display:block;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem}
+.split .y b{color:var(--accent)}.split .n b{color:var(--warn)}
+.note{border-left:3px solid var(--accent);padding:.8rem 1.1rem;background:var(--bg2);border-radius:0 10px 10px 0;font-size:.95rem;color:var(--text2);margin:1.6rem 0}
+.end{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--border);font-size:.92rem;color:var(--text2)}
+.end a,article a{color:var(--accent)}
+@media(max-width:600px){h1{font-size:1.75rem}.split{grid-template-columns:1fr}figure{padding:1rem .9rem;overflow-x:auto}figure svg{min-width:520px}th,td{padding:.5rem .4rem}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="../">Kareem Waly.</a><a href="../#sys-rag">&larr; Back to the portfolio</a></div>
+<article>
+  <div class="kicker">Notes from the lab &middot; Retrieval &middot; Evaluation</div>
+  <h1>My RAG retriever passed a significance test. Here is what that does and does not prove</h1>
+  <p class="meta">Kareem Waly &middot; December 2026 &middot; 6-minute read</p>
+
+  <p class="lead">My hybrid retriever beat BM25 by 13.7% mean average precision, with p &lt; 0.001 on held-out queries. That is the kind of line that goes straight onto a CV. Before it did, I broke the number down by query type. The whole gain came from one type of query, and on the other two, every method I tried was no better than chance.</p>
+
+  <h2>The system</h2>
+  <p>The project turns raw system logs into incident summaries an on-call engineer can act on. I parsed 2 million lines of HDFS logs from the public Loghub collection and grouped them into 12,620 windows of related events. Given a question, the pipeline retrieves the most relevant windows and passes them to Qwen2.5-7B-Instruct, which writes a summary that must cite the windows it used.</p>
+  <p>Retrieval combines two signals. <strong>BM25</strong> matches exact tokens, such as template IDs and component names. A <strong>BGE embedding model</strong>, fine-tuned on log data, matches meaning. Their scores are fused with a weight chosen separately for each query type.</p>
+
+  <h2>How I tested it</h2>
+  <p>I generated 399 queries, 133 of each of three types, and split them in half:</p>
+  <ul>
+    <li><strong>198 training queries</strong> were used only to fine-tune the BGE model and to choose the fusion weights.</li>
+    <li><strong>201 test queries</strong> were used only for scoring. The fine-tuned model never saw them.</li>
+  </ul>
+  <p>On the test queries, the paired t-test compares the two retrievers query by query, which is the right test when both systems answer the same questions.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Retriever</th><th>MAP</th><th>vs BM25</th><th>p-value</th></tr></thead>
+    <tbody>
+      <tr><td>BM25</td><td class="n">0.2955</td><td class="n">baseline</td><td class="n">&mdash;</td></tr>
+      <tr><td>Hybrid, base BGE</td><td class="n">0.2939</td><td class="n">&minus;0.5%</td><td class="n">0.38 (n.s.)</td></tr>
+      <tr><td>Hybrid, TF-IDF+SVD</td><td class="n">0.3055</td><td class="n">+3.4%</td><td class="n">0.031</td></tr>
+      <tr><td><strong>Hybrid, fine-tuned BGE</strong></td><td class="n"><strong>0.3359</strong></td><td class="n"><strong>+13.7%</strong></td><td class="n"><strong>&lt; 0.001</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta" style="margin-top:-.6rem">201 held-out test queries; paired t-test against BM25. &ldquo;Base BGE&rdquo; is the embedding model before fine-tuning; n.s. = not significant.</p>
+  <p>One thing already stands out. An off-the-shelf embedding model added nothing on top of BM25; only the fine-tuned one helped.</p>
+
+  <h2>The breakdown that changed my reading</h2>
+  <figure>
+    <svg viewBox="0 0 560 222" role="img" aria-label="Chart: MAP by query type. Template pattern: BM25 0.868, hybrid 0.992. Block operation: BM25 0.006, hybrid 0.006. Component level: BM25 0.012, hybrid 0.010. Random ranking scores about 0.008.">
+      <text class="c-head" x="0" y="12">MAP BY QUERY TYPE &middot; 67 TEST QUERIES EACH</text>
+      <text class="c-lab" x="0" y="44">Template pattern</text>
+      <rect class="c-track" x="150" y="30" width="300" height="14" rx="3"/><rect class="c-base" x="150" y="30" width="260" height="14" rx="3"/><text class="c-val" x="460" y="41">0.868 BM25</text>
+      <rect class="c-track" x="150" y="48" width="300" height="14" rx="3"/><rect class="c-hyb" x="150" y="48" width="297" height="14" rx="3"/><text class="c-val" x="460" y="59">0.992 hybrid</text>
+      <text class="c-lab" x="0" y="102">Block operation</text>
+      <rect class="c-track" x="150" y="88" width="300" height="14" rx="3"/><rect class="c-base" x="150" y="88" width="2" height="14"/><text class="c-val" x="460" y="99">0.006 BM25</text>
+      <rect class="c-track" x="150" y="106" width="300" height="14" rx="3"/><rect class="c-hyb" x="150" y="106" width="2" height="14"/><text class="c-val" x="460" y="117">0.006 hybrid</text>
+      <text class="c-lab" x="0" y="160">Component level</text>
+      <rect class="c-track" x="150" y="146" width="300" height="14" rx="3"/><rect class="c-base" x="150" y="146" width="4" height="14"/><text class="c-val" x="460" y="157">0.012 BM25</text>
+      <rect class="c-track" x="150" y="164" width="300" height="14" rx="3"/><rect class="c-hyb" x="150" y="164" width="3" height="14"/><text class="c-val" x="460" y="175">0.010 hybrid</text>
+      <line class="c-chance" x1="152.4" y1="82" x2="152.4" y2="184"/>
+      <text class="c-ctext" x="150" y="205">&#9474; random ranking &asymp; 0.008</text>
+    </svg>
+    <figcaption>Held-out test queries. Gray: BM25. Blue: fine-tuned hybrid. The dashed line marks what random ranking would score when about 100 of the 12,620 windows are relevant.</figcaption>
+  </figure>
+  <p>On <strong>template-pattern</strong> queries, the hybrid lifted MAP from 0.868 to 0.992. On <strong>block-operation</strong> and <strong>component-level</strong> queries, every method scored around 0.006 to 0.012, about what you would get by ranking windows at random. Because the overall MAP averages the three types equally, the entire +13.7% comes from one third of the queries.</p>
+  <p>The likely reason is the data. Most HDFS log lines are routine block-replication events, so windows that share a dominant operation or component look almost identical. When the documents are indistinguishable, no retriever can rank the right ones first, and the metric measures noise.</p>
+
+  <h2>What the p-value does and does not say</h2>
+  <div class="split">
+    <div class="y"><b>It does say</b>On queries like the ones I generated, the fine-tuned hybrid ranks relevant windows higher than BM25, and the difference is very unlikely to be luck. It holds on held-out queries.</div>
+    <div class="n"><b>It does not say</b>That the hybrid is better on all kinds of questions, or on questions a real engineer would type. Two of the three query types could not be measured at all, and the queries themselves were synthetic.</div>
+  </div>
+  <p>That second point matters most. I built the queries automatically from window metadata, and the same metadata decided which windows count as relevant. A template-pattern query literally names the templates it is looking for, for example <code>Find HDFS log windows with templates T254b2156, T6b59c6ad, &hellip;</code>. That tests whether the retriever can match a structured description to its source, which is useful, but it is not the same as answering a vague question during an outage.</p>
+
+  <div class="note">A significance test answers &ldquo;is this difference real <em>for this population of queries</em>?&rdquo; It cannot tell you whether that population is the one you care about. That part is a design decision, and it has to be argued, not computed.</div>
+
+  <h2>The generation side, honestly</h2>
+  <p>On a smaller set of test queries, I compared summaries written from BM25 results with summaries written from hybrid results. Overlap with the reference (ROUGE-L) rose from 0.169 to 0.183, a significant gain. My faithfulness score fell slightly, from 0.886 to 0.878. That score is my own blend of embedding similarity and a check for invented IDs, so I treat it as a warning light rather than a measurement: better retrieval did not make the summaries more faithful.</p>
+
+  <h2>What I report now</h2>
+  <ol>
+    <li><strong>The number, with its scope:</strong> +13.7% MAP over BM25 on 201 held-out synthetic queries, p &lt; 0.001.</li>
+    <li><strong>The breakdown:</strong> the gain is concentrated in template-pattern queries; the other two types are at chance for every method.</li>
+    <li><strong>The chance level next to every score,</strong> so a near-zero number is read as &ldquo;not measurable&rdquo;, not as &ldquo;slightly worse&rdquo;.</li>
+  </ol>
+
+  <h2>What I&rsquo;m doing next</h2>
+  <ol>
+    <li><strong>Human-written queries:</strong> a small set of questions phrased the way an on-call engineer would ask them, with relevance judged by hand.</li>
+    <li><strong>Better windows:</strong> group log lines so that windows differ in ways that matter, which should make the two flat query types measurable.</li>
+    <li><strong>A second log source,</strong> to see whether the fine-tuned model transfers beyond HDFS.</li>
+  </ol>
+
+  <p class="note">Scope: all numbers come from the evaluation notebook in the repository. The queries are generated automatically from log metadata, the faithfulness score is my own metric rather than an established benchmark, and the system has not been tested with real operators.</p>
+
+  <div class="end">
+    Code: <a href="https://github.com/kareemindata/hybrid-rag-log-forensics" target="_blank" rel="noopener">github.com/kareemindata/hybrid-rag-log-forensics</a> &middot; Data: <a href="https://zenodo.org/records/8275861" target="_blank" rel="noopener">Loghub HDFS</a><br>
+    See also: <a href="ddi-generalization-gap.html">Why my DDI model drops 32 points on drugs it has never seen</a><br>
+    Questions or a different reading? I&rsquo;d like to hear it: <a href="mailto:kw.kareemwaly@gmail.com?subject=RAG%20write-up">kw.kareemwaly@gmail.com</a>
+  </div>
+</article>
+</body>
+</html>

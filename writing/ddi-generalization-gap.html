@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why my DDI model drops 32 points on drugs it has never seen · Kareem Waly</title>
+<meta name="description" content="A drug–drug interaction model scores 96.39% top-1 on a random split and 64.14% when the test drugs are unseen. What the gap means, and why the split matters more than the model.">
+<meta name="author" content="Kareem Waly">
+<link rel="canonical" href="https://kareemindata.github.io/writing/ddi-generalization-gap.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why my DDI model drops 32 points on drugs it has never seen">
+<meta property="og:description" content="96.39% on a random split, 64.14% on unseen drugs. The split you choose decides the question you answer.">
+<meta property="og:url" content="https://kareemindata.github.io/writing/ddi-generalization-gap.html">
+<meta property="og:image" content="https://kareemindata.github.io/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f5f7fa;--text:#0f1b2d;--text2:#4a5568;--muted:#6b7280;--border:#e3e8ef;--accent:#1f4e9a;--warn:#b45309;--track:rgba(15,27,45,.08)}
+[data-theme="dark"]{--bg:#0b1120;--bg2:#111a2e;--text:#e0e6f0;--text2:#a3adc2;--muted:#7c879c;--border:#223049;--accent:#7aa2f7;--warn:#fbbf24;--track:rgba(148,163,184,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 1.06rem/1.75 'DM Sans',system-ui,sans-serif}
+.top{max-width:720px;margin:0 auto;padding:1.4rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.top a{color:var(--text2);text-decoration:none}
+.top a:hover{color:var(--accent)}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--text)!important}
+article{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.kicker{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+h1{font-family:'Playfair Display',serif;font-size:2.3rem;line-height:1.2;margin-bottom:.8rem}
+.meta{color:var(--muted);font-size:.88rem;margin-bottom:2.2rem}
+h2{font-size:1.3rem;font-weight:700;margin:2.2rem 0 .7rem}
+p{margin-bottom:1.1rem;color:var(--text)}
+ul,ol{margin:0 0 1.1rem 1.3rem}
+li{margin-bottom:.4rem}
+strong{font-weight:600}
+code{font:.9em 'JetBrains Mono',monospace;background:var(--bg2);padding:.1rem .35rem;border-radius:4px}
+.lead{font-size:1.18rem;color:var(--text2)}
+figure{margin:1.8rem 0;padding:1.3rem 1.4rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:.7rem;line-height:1.55}
+figure svg{display:block;width:100%;height:auto}
+.c-lab{fill:var(--text2);font:500 12px 'DM Sans',sans-serif}
+.c-val{fill:var(--text);font:600 12px 'JetBrains Mono',monospace}
+.c-head{fill:var(--muted);font:600 10px 'JetBrains Mono',monospace;letter-spacing:1.5px}
+.c-track{fill:var(--track)}
+.c-warm{fill:var(--accent)}
+.c-cold{fill:var(--warn)}
+.c-gap{fill:var(--warn);font:600 12px 'JetBrains Mono',monospace}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0}
+.split div{border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;font-size:.95rem}
+.split b{display:block;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem}
+.split .w b{color:var(--accent)}.split .c b{color:var(--warn)}
+.note{border-left:3px solid var(--accent);padding:.8rem 1.1rem;background:var(--bg2);border-radius:0 10px 10px 0;font-size:.95rem;color:var(--text2);margin:1.6rem 0}
+.end{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--border);font-size:.92rem;color:var(--text2)}
+.end a,article a{color:var(--accent)}
+@media(max-width:600px){h1{font-size:1.75rem}.split{grid-template-columns:1fr}figure{padding:1rem .9rem;overflow-x:auto}figure svg{min-width:520px}th,td{padding:.5rem .4rem}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="../">Kareem Waly.</a><a href="../#sys-ddi">&larr; Back to the portfolio</a></div>
+<article>
+  <div class="kicker">Notes from the lab &middot; Drug safety &middot; Evaluation</div>
+  <h1>Why my DDI model drops 32 points on drugs it has never seen</h1>
+  <p class="meta">Kareem Waly &middot; December 2026 &middot; 5-minute read</p>
+
+  <p class="lead">My drug&ndash;drug interaction model scored 96.39% top-1 accuracy. On paper, that looks finished. Then I changed one thing, how the test set was built, and it scored 64.14%. Same model, same data. This is what I learned from that drop.</p>
+
+  <h2>The task</h2>
+  <p>Given two drugs, predict which type of interaction they have, using DrugBank&rsquo;s interaction classes. The model is a graph neural network: each drug is a molecular graph, a shared encoder turns each graph into a vector, and a head predicts the interaction type for the pair.</p>
+
+  <h2>Two ways to build a test set</h2>
+  <div class="split">
+    <div class="w"><b>Random pair split (warm)</b>Shuffle all drug pairs and hold some out. A test pair is new, but almost every drug in it has already appeared in training, paired with other drugs.</div>
+    <div class="c"><b>Held-out drugs (cold)</b>Hold out 15% of the <em>drugs</em>. Every pair that contains a held-out drug goes to the test set, so the model meets these drugs for the first time.</div>
+  </div>
+  <p>The random split is common because it is simple to set up. The held-out-drug split is closer to the question that matters: what happens when a new drug comes along?</p>
+
+  <h2>The result</h2>
+  <figure>
+    <svg viewBox="0 0 560 160" role="img" aria-label="Chart: top-1 accuracy 96.39% warm versus 64.14% cold, a 32.25-point drop; macro-F1 93.20% warm versus 46.69% cold">
+      <text class="c-head" x="0" y="14">TOP-1 ACCURACY</text>
+      <text class="c-lab" x="0" y="40">Random pair split</text><rect class="c-track" x="150" y="28" width="300" height="16" rx="3"/><rect class="c-warm" x="150" y="28" width="289" height="16" rx="3"/><text class="c-val" x="458" y="40">96.39%</text>
+      <text class="c-lab" x="0" y="66">Held-out drugs</text><rect class="c-track" x="150" y="54" width="300" height="16" rx="3"/><rect class="c-cold" x="150" y="54" width="192" height="16" rx="3"/><text class="c-val" x="350" y="66">64.14%</text><text class="c-gap" x="410" y="66">&minus;32.25 pts</text>
+      <text class="c-head" x="0" y="96">MACRO-F1</text>
+      <text class="c-lab" x="0" y="122">Random pair split</text><rect class="c-track" x="150" y="110" width="300" height="16" rx="3"/><rect class="c-warm" x="150" y="110" width="280" height="16" rx="3"/><text class="c-val" x="458" y="122">93.20%</text>
+      <text class="c-lab" x="0" y="148">Held-out drugs</text><rect class="c-track" x="150" y="136" width="300" height="16" rx="3"/><rect class="c-cold" x="150" y="136" width="140" height="16" rx="3"/><text class="c-val" x="298" y="148">46.69%</text>
+    </svg>
+    <figcaption>DrugBank interaction-type prediction, one model and two splits. In the cold split, 15% of drugs are held out and every pair containing one of them is tested. Preliminary results from my ongoing work.</figcaption>
+  </figure>
+  <p>Accuracy falls by 32.25 points. Macro-F1, which weights every interaction class equally, halves: from 93.20% to 46.69%. Because macro-F1 falls further than accuracy, the drop is likely largest on the rarer interaction types.</p>
+
+  <h2>What the gap is telling me</h2>
+  <p>In the random split, the model has already seen almost every test drug many times. It can learn things like &ldquo;this drug usually shows up in this kind of interaction&rdquo; and reuse them at test time. That helps the score, but it is <strong>familiarity with specific drugs</strong>, not an understanding of chemistry that carries over to new molecules.</p>
+  <p>The held-out-drug split takes that shortcut away. What remains, 64.14%, is a more honest estimate of how the model would do on a drug it has never seen. That is far above chance, so the model did learn something from molecular structure, but it is far below the number I would have reported if I had stopped at the first split.</p>
+
+  <div class="note">The random-split number is not wrong. It answers a different question: &ldquo;how well can we fill in missing pairs between drugs we already know?&rdquo; The mistake is reporting it as if it answered &ldquo;how well does this work on new drugs?&rdquo;</div>
+
+  <h2>Why this matters beyond drugs</h2>
+  <p>The same trap appears whenever the data has <em>entities</em> that repeat across rows:</p>
+  <ul>
+    <li><strong>Patients:</strong> split by patient, not by visit, or the model recognizes the patient.</li>
+    <li><strong>Users:</strong> in recommendation or fraud, split by user or by time, not by random event.</li>
+    <li><strong>Documents and logs:</strong> in retrieval, keep near-duplicate documents on one side of the split.</li>
+  </ul>
+  <p>My rule of thumb now: <strong>first decide which question the model must answer in production, then build the split that asks that question.</strong> And report both numbers side by side, so the reader sees the gap instead of only the best case.</p>
+
+  <h2>What I&rsquo;m doing next</h2>
+  <ol>
+    <li><strong>Frequency-stratified analysis:</strong> measure the gap separately for common and rare interaction types, since the macro-F1 drop suggests the rare ones suffer most.</li>
+    <li><strong>Repeated runs:</strong> repeat the split with different random seeds and report the spread, so one lucky or unlucky partition doesn&rsquo;t drive the conclusion.</li>
+  </ol>
+
+  <p class="note">Scope: this is independent work in progress, separate from my IEEE ASET 2025 paper, and these metrics come from my repository, not the paper. The results are preliminary and under re-evaluation, and none of this is clinically validated.</p>
+
+  <div class="end">
+    Code: private, <a href="mailto:kw.kareemwaly@gmail.com?subject=Request%20access%3A%20DDI%20Risk%20Explorer%20code&amp;body=Hi%20Kareem%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20the%20DDI%20Risk%20Explorer%20repository%20referenced%20on%20your%20portfolio.%0A%0AThanks.">available on request</a> &middot; Paper: <a href="https://doi.org/10.1109/ASET66891.2025.11428029" target="_blank" rel="noopener">IEEE ASET 2025</a><br>
+    See also: <a href="rag-significance.html">My RAG retriever passed a significance test. Here is what that does and does not prove</a><br>
+    Questions or a different reading of the gap? I&rsquo;d like to hear it: <a href="mailto:kw.kareemwaly@gmail.com?subject=DDI%20write-up">kw.kareemwaly@gmail.com</a>
+  </div>
+</article>
+</body>
+</html>

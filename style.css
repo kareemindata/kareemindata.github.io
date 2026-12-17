@@ -1,0 +1,233 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Reset default browser styles */
+body, h1, h2, h3, h4, p {
+    margin: 0;
+    padding: 0;
+}
+
+/* Set font family and background for the body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url("https://images.unsplash.com/photo-1463171379579-3fdfb86d6285?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #fff; /* Set text color to white */
+}
+
+/* Header styling */
+header {
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    margin-right: 20px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #fff;
+    margin: 0 15px;
+    font-size: 18px;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Main section styling */
+.main {
+    background-image: url('your-background-image.jpg'); /* Add your background image URL */
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 200px 0;
+    text-align: center;
+}
+
+.main h2 span {
+    color: #ffcc00; /* Yellow color for your name */
+}
+
+.main h3 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.main h4 {
+    font-size: 18px;
+    font-weight: 300;
+    margin-top: 20px;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin-top: 30px;
+    background-color: #ffcc00;
+    color: #000;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.main-btn:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* Section titles */
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;                                  
+}
+
+/* Cards styling */
+.cards {
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    padding: 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: 300;
+}
+
+/* Use CSS Grid for organized layout in Education section */
+.cards .content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Style icons in cards */
+.card .icon {
+    font-size: 48px;
+}
+
+/* Project card layout improvements */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    padding: 20px 0;
+    border-radius: 10px;
+}
+
+.project-card .project-image img {
+    max-width: 100%; /* Ensure the image doesn't exceed the card width */
+    max-height: 100%; /* Ensure the image doesn't exceed the card height */
+    margin: 0 auto; /* Center horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Footer styling */
+.footer {
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 400;
+    color: #fff;
+}
+
+.footer-title span {
+    font-weight: 700;
+}
+
+.social-icons a {
+    font-size: 24px;
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+/* Contact section styling */
+.contact {
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    padding: 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact .title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* Style contact icons */
+.contact .card .icon {
+    font-size: 48px;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .main {
+        padding: 50px 0; /* Adjust the padding for the main section on mobile */
+    }
+
+    .main-btn {
+        display: block;
+        margin: 20px auto; /* Center the button horizontally and add margin for spacing */
+    }
+
+    /* Adjust the margins for cards on mobile */
+    .cards .card {
+        margin: 10px;
+    }
+
+    /* Adjust the size of icons and images on mobile */
+    .card .icon,
+    .project-card .project-image img {
+        width: 60px; /* Adjust the size as needed for mobile */
+        height: 60px; /* Adjust the size as needed for mobile */
+        margin: 0 auto; /* Center horizontally */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Drug Interaction Risk Explorer · Story Demo</title>
+<meta name="description" content="Two-layer GNN for drug-drug interaction prediction. Enter two SMILES, get the full story across DrugBank relation types and TwoSides side effects." />
+<link rel="preconnect" href="https://huggingface.co" />
+<link rel="preconnect" href="https://kareem-khaled-ddi-risk-explorer.hf.space" crossorigin />
+<link rel="stylesheet" href="assets/style.css" />
+<script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js" defer></script>
+</head>
+<body
+  data-hf-space="kareem-khaled/ddi-risk-explorer"
+>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <h1>Drug Interaction Risk Explorer</h1>
+        <span class="subtitle">A story about two molecules · DrugBank relation type + TwoSides side effects · one shared GNN encoder</span>
+      </div>
+      <nav class="links">
+        <a class="pill" href="https://ieeexplore.ieee.org/abstract/document/11428029" target="_blank" rel="noopener">📄 IEEE paper</a>
+        <a class="pill" href="mailto:kw.kareemwaly@gmail.com?subject=Request%20access%3A%20DDI%20Risk%20Explorer%20code&amp;body=Hi%20Kareem%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20the%20DDI%20Risk%20Explorer%20repository%20referenced%20on%20your%20portfolio.%0A%0AThanks.">&#x1F512; Request code</a>
+        <a class="pill" href="https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer" target="_blank" rel="noopener">🤗 HF Space</a>
+        <span class="pill warning">⚠ research use only</span>
+      </nav>
+    </header>
+
+    <p class="intro">
+      Give the model <strong>two drugs as SMILES strings</strong> and it tells you the full story:
+      <strong>(1)</strong> what the molecules look like,
+      <strong>(2)</strong> what kind of interaction the literature would label,
+      <strong>(3)</strong> which side effects the post-marketing surveillance signal links to this combo, and
+      <strong>(4)</strong> how the model arrived there. <em>Click any preset below to skip the typing.</em>
+    </p>
+
+    <section class="input-card">
+      <h2>Tell me about a drug pair</h2>
+      <p class="input-sub">Both inputs are SMILES strings. The drug names below are display-only — they get substituted into the interaction text.</p>
+
+      <form id="story-form">
+        <div class="row">
+          <label class="field">
+            <span>Drug A — SMILES</span>
+            <input type="text" name="smiles_a" value="CC(=O)Oc1ccccc1C(=O)O" required spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Drug B — SMILES</span>
+            <input type="text" name="smiles_b" value="CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O" required spellcheck="false" />
+          </label>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <label class="field">
+            <span>Drug A — display name</span>
+            <input type="text" name="name_a" value="Aspirin" />
+          </label>
+          <label class="field">
+            <span>Drug B — display name</span>
+            <input type="text" name="name_b" value="Ibuprofen" />
+          </label>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Layer 1 top-K</span>
+            <input type="number" name="top_k_l1" min="1" max="10" value="3" />
+          </label>
+          <label class="field">
+            <span>Layer 2 top-K</span>
+            <input type="number" name="top_k_l2" min="1" max="30" value="10" />
+          </label>
+          <div></div>
+          <button class="run" type="submit">Tell me the story</button>
+        </div>
+
+        <div class="preset" aria-label="Common pairs">
+          <span class="preset-label">Try a preset:</span>
+          <button type="button" data-preset="Aspirin × Ibuprofen" title="NSAID + NSAID — antiplatelet blunting + GI bleeding risk">Aspirin × Ibuprofen</button>
+          <button type="button" data-preset="Warfarin × Aspirin" title="Anticoagulant + antiplatelet — major bleeding risk">Warfarin × Aspirin</button>
+          <button type="button" data-preset="Atorvastatin × Clarithromycin" title="Statin + macrolide — classic CYP3A4 inhibition">Atorvastatin × Clarithromycin</button>
+          <button type="button" data-preset="Metformin × Lisinopril" title="Antidiabetic + ACE inhibitor — additive hypoglycemic effect">Metformin × Lisinopril</button>
+          <button type="button" data-preset="Simvastatin × Amiodarone" title="Statin + antiarrhythmic — myopathy / rhabdomyolysis risk">Simvastatin × Amiodarone</button>
+          <button type="button" data-preset="Sertraline × Tramadol" title="SSRI + opioid — serotonin syndrome risk">Sertraline × Tramadol</button>
+          <button type="button" data-preset="Caffeine × Acetaminophen" title="Common OTC pair — generally safe; tests low-confidence regime">Caffeine × Acetaminophen</button>
+          <button type="button" data-preset="Phenytoin × Clarithromycin" title="Anticonvulsant + macrolide — phenytoin toxicity via CYP3A4">Phenytoin × Clarithromycin</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="story" id="story" aria-live="polite"></section>
+
+    <footer>
+      Companion to <a href="https://ieeexplore.ieee.org/abstract/document/11428029" target="_blank" rel="noopener">IEEE Xplore document 11428029</a>.
+      Code: private; <a href="mailto:kw.kareemwaly@gmail.com?subject=Request%20access%3A%20DDI%20Risk%20Explorer%20code&amp;body=Hi%20Kareem%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20the%20DDI%20Risk%20Explorer%20repository%20referenced%20on%20your%20portfolio.%0A%0AThanks.">request access by email</a>.
+      Demo: <a href="https://huggingface.co/spaces/kareem-khaled/ddi-risk-explorer" target="_blank" rel="noopener">huggingface.co/spaces/kareem-khaled/ddi-risk-explorer</a>.
+    </footer>
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
