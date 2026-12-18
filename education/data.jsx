@@ -15,7 +15,7 @@ const TOKENS = {
   accentSoft: "var(--edu-accent-soft)",
   accentGlow: "var(--edu-accent-glow)",
   accentTint: "var(--edu-accent-tint)",
-  serif:      `"Spectral", Georgia, serif`,
+  serif:      `"Playfair Display", Georgia, serif`,
   sans:       `"Inter", "Helvetica Neue", system-ui, sans-serif`,
   mono:       `"JetBrains Mono", "SF Mono", Menlo, monospace`,
   radius:     "16px",

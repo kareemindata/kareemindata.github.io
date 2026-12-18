@@ -85,42 +85,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  /* Light — monograph: paper, navy ink, one teal signal */
-  --bg:#faf8f4;--bg2:#f2efe8;--card:#ffffff;--surface:#ffffff;--border:#e6e0d4;--line:#e6e0d4;
-  --accent:#1a4785;--accent2:#1f5aa8;--accent-hover:#12325e;--accent-rgb:26,71,133;--accent-glow:rgba(26,71,133,.07);
-  --text:#15213a;--text2:#54607a;--text-soft:#3a465f;--muted:#646b7d;--ink-rgb:21,33,58;
-  --sig:#0f766e;--sig-rgb:15,118,110;
-  --ok:#0f766e;--ok-rgb:15,118,110;--teal-rgb:15,118,110;--nav-bg:rgba(250,248,244,.9);--shadow:0 1px 2px rgba(21,33,58,.035);
-  --tier-ieee-bg:rgba(15,118,110,.09);--tier-ieee:#0f766e;--tier-mm-bg:rgba(21,33,58,.055);--tier-mm:#6e7488;
-  --tier-hc-bg:rgba(21,33,58,.055);--tier-hc:#6e7488;--tier-rag-bg:rgba(21,33,58,.055);--tier-rag:#6e7488;
-  --edu-bg:#f2efe8;--edu-bg-deep:#eae5da;--edu-panel:rgba(255,255,255,.88);--edu-panel-solid:#ffffff;--edu-border:rgba(21,33,58,.12);
-  --edu-border-hot:rgba(26,71,133,.45);--edu-text:#15213a;--edu-text-dim:#54607a;--edu-text-muted:#7a8094;--edu-accent:#1a4785;
-  --edu-accent-soft:#2a63b0;--edu-accent-glow:rgba(26,71,133,.12);--edu-accent-tint:rgba(26,71,133,.05);--edu-on-accent:#ffffff;
-  --font-body:'Spectral',Georgia,'Times New Roman',serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--font-serif:'Spectral',Georgia,'Times New Roman',serif;
-  --radius:10px;--transition:.25s cubic-bezier(.4,0,.2,1);
+  /* Light (default) — formal, matches the CV's navy */
+  --bg:#ffffff;--bg2:#f5f7fa;--card:#ffffff;--surface:#ffffff;--border:#e3e7ee;--line:#e3e7ee;
+  --accent:#1f4e9a;--accent2:#1f5fbf;--accent-hover:#163a73;--accent-rgb:31,78,154;--accent-glow:rgba(31,78,154,.08);
+  --text:#0f1b2d;--text2:#4a5568;--text-soft:#3d4a5c;--muted:#6b7280;--ink-rgb:15,27,45;
+  --ok:#047857;--ok-rgb:4,120,87;--teal-rgb:14,116,144;--nav-bg:rgba(255,255,255,.92);--shadow:0 1px 2px rgba(15,27,45,.04),0 6px 20px rgba(15,27,45,.05);
+  --tier-ieee-bg:rgba(180,83,9,.09);--tier-ieee:#b45309;--tier-mm-bg:rgba(126,34,206,.08);--tier-mm:#7e22ce;
+  --tier-hc-bg:rgba(14,116,144,.09);--tier-hc:#0e7490;--tier-rag-bg:rgba(4,120,87,.09);--tier-rag:#047857;
+  --edu-bg:#f5f7fa;--edu-bg-deep:#eef1f5;--edu-panel:rgba(255,255,255,.9);--edu-panel-solid:#ffffff;--edu-border:rgba(15,27,45,.10);
+  --edu-border-hot:rgba(31,78,154,.45);--edu-text:#0f1b2d;--edu-text-dim:#4a5568;--edu-text-muted:#6b7280;--edu-accent:#1f4e9a;
+  --edu-accent-soft:#2b62b8;--edu-accent-glow:rgba(31,78,154,.12);--edu-accent-tint:rgba(31,78,154,.06);--edu-on-accent:#ffffff;
+  --font-body:'DM Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-serif:'Playfair Display',serif;
+  --radius:12px;--transition:.3s cubic-bezier(.4,0,.2,1);
   color-scheme:light;
 }
 [data-theme="dark"]{
-  --bg:#0e131b;--bg2:#131a24;--card:#19212c;--surface:#141b25;--border:#2a3443;--line:#232c39;
-  --accent:#2f6bd4;--accent2:#86b0f0;--accent-hover:#b3cdf7;--accent-rgb:47,107,212;--accent-glow:rgba(47,107,212,.16);
-  --text:#e9e5dc;--text2:#9aa3b4;--text-soft:rgba(233,229,220,.74);--muted:#7b8494;--ink-rgb:233,229,220;
-  --sig:#4fb8a6;--sig-rgb:79,184,166;
-  --ok:#4fb8a6;--ok-rgb:79,184,166;--teal-rgb:79,184,166;--nav-bg:rgba(14,19,27,.88);--shadow:none;
-  --tier-ieee-bg:rgba(79,184,166,.14);--tier-ieee:#4fb8a6;--tier-mm-bg:rgba(233,229,220,.08);--tier-mm:#a8b0c0;
-  --tier-hc-bg:rgba(233,229,220,.08);--tier-hc:#a8b0c0;--tier-rag-bg:rgba(233,229,220,.08);--tier-rag:#a8b0c0;
-  --edu-bg:#0e131b;--edu-bg-deep:#0a0f16;--edu-panel:rgba(25,33,44,.72);--edu-panel-solid:#19212c;--edu-border:rgba(233,229,220,.12);
-  --edu-border-hot:rgba(134,176,240,.55);--edu-text:#e9e5dc;--edu-text-dim:#9aa3b4;--edu-text-muted:#7b8494;--edu-accent:#86b0f0;
-  --edu-accent-soft:#b3cdf7;--edu-accent-glow:rgba(134,176,240,.18);--edu-accent-tint:rgba(134,176,240,.07);--edu-on-accent:#0e131b;
+  --bg:#060a13;--bg2:#0c1220;--card:#131b2e;--surface:#0f1422;--border:#1e293b;--line:#1a2235;
+  --accent:#1e6fff;--accent2:#3b82f6;--accent-hover:#60a5fa;--accent-rgb:59,130,246;--accent-glow:rgba(30,111,255,.15);
+  --text:#e0e6f0;--text2:#8892a8;--text-soft:rgba(224,230,240,.7);--muted:#64748b;--ink-rgb:148,163,184;
+  --ok:#34d399;--ok-rgb:16,185,129;--teal-rgb:34,211,238;--nav-bg:rgba(6,10,19,.85);--shadow:none;
+  --tier-ieee-bg:rgba(251,191,36,.18);--tier-ieee:#fbbf24;--tier-mm-bg:rgba(168,85,247,.18);--tier-mm:#c084fc;
+  --tier-hc-bg:rgba(34,211,238,.18);--tier-hc:#22d3ee;--tier-rag-bg:rgba(16,185,129,.18);--tier-rag:#34d399;
+  --edu-bg:#0b1120;--edu-bg-deep:#070b16;--edu-panel:rgba(15,23,42,.72);--edu-panel-solid:#0f172a;--edu-border:rgba(148,163,184,.12);
+  --edu-border-hot:rgba(96,165,250,.55);--edu-text:#e2e8f0;--edu-text-dim:#94a3b8;--edu-text-muted:#64748b;--edu-accent:#60a5fa;
+  --edu-accent-soft:#93c5fd;--edu-accent-glow:rgba(96,165,250,.18);--edu-accent-tint:rgba(96,165,250,.07);--edu-on-accent:#0b1120;
   color-scheme:dark;
 }
 html{scroll-behavior:smooth;scrollbar-color:var(--accent) var(--bg)}
-body{font-family:var(--font-body);background-color:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background-color:var(--bg);background-image:radial-gradient(1100px 620px at 82% -8%,rgba(var(--accent-rgb),.07),transparent 62%);color:var(--text);line-height:1.7;overflow-x:hidden}
 a{color:var(--accent2);text-decoration:none;transition:color var(--transition)}
 a:hover{color:var(--accent-hover)}
 ::selection{background:var(--accent);color:#fff}
@@ -141,7 +139,7 @@ a:hover{color:var(--accent-hover)}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
 .hamburger span{width:24px;height:2px;background:var(--text);transition:var(--transition)}
 .hero{position:relative;display:flex;align-items:center;padding:8.5rem 2rem 4.5rem;z-index:1;border-bottom:1px solid var(--border)}
-.hero-bg{display:none}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(560px 420px at 84% 30%,rgba(var(--accent-rgb),.10),transparent 70%),radial-gradient(480px 360px at 68% 85%,rgba(var(--teal-rgb),.07),transparent 70%),radial-gradient(700px 300px at 10% 0%,rgba(var(--accent-rgb),.04),transparent 70%)}
 .hero::after{content:none}
 .hero-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:row-reverse;align-items:center;gap:4rem;width:100%}
 .hero-text{flex:1}
@@ -256,8 +254,25 @@ section{position:relative;z-index:1;padding:5rem 2rem}
 #about .section-title,#about .section-sub,
 #research-topics .section-title,#research-topics .section-sub,
 #publications .section-title,#publications .section-sub,
-#skills .section-title,#skills .section-sub{text-align:center}
+#skills .section-title,#skills .section-sub,
+#ways .section-title,#ways .section-sub,
+#community .section-title,#community .section-sub{text-align:center}
 
+/* Center the body content of Ways I Collaborate and Community sections */
+#ways .ways-intro{text-align:center;margin-left:auto;margin-right:auto}
+#ways .ways-track{text-align:center}
+#ways .ways-track h3{text-align:center}
+#ways .ways-track .track-sub{text-align:center}
+#ways .ways-grid{justify-content:center}
+#ways .way-card{text-align:center}
+#ways .way-card .svc-icon{margin-left:auto;margin-right:auto}
+#ways .ways-cta{justify-content:center;text-align:center}
+#ways .ways-cta .cta-text{text-align:center;margin-left:auto;margin-right:auto}
+
+#community .community-grid{justify-content:center}
+#community .community-card{text-align:center}
+#community .community-card .icon{margin-left:auto;margin-right:auto}
+#community .community-card a{justify-content:center}
 .contact-intro{max-width:720px;margin:0 auto 2rem;color:var(--text2);font-size:.95rem;text-align:center}
 .contact-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:0 auto 2rem;justify-content:center}
 .contact-actions a,.contact-actions button{padding:.7rem 1.25rem;border-radius:8px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text2);transition:var(--transition)}
@@ -560,133 +575,11 @@ body,section,.sys-card,.applied-card,.stat-card,.nav{transition:background-color
   .hero-loc{order:4;margin-bottom:1.1rem}
   .hero-btns{order:5;margin-bottom:1.6rem}
   .hero-desc{order:6}
-  .hero-roles{order:8;justify-items:start;text-align:left;max-width:330px;margin-left:auto;margin-right:auto}
+  .hero-sub{order:7}
+  .hero-proof{order:8}
   .hero-links{order:9}
   .back-top{display:none!important}
 }
-/* ===================== Monograph identity layer ===================== */
-h1,h2,h3,h4,h5{font-family:var(--font-serif);font-weight:500;letter-spacing:-.012em;line-height:1.25}
-.section-title,.sys-heading,.applied-heading,.modal-box h3{font-weight:500}
-.hero-name{font-weight:600;letter-spacing:-.022em}
-.stat-num{font-weight:500}
-strong,b{font-weight:600}
-/* Small labels: mono, sentence case, no tracking anywhere */
-.sys-eyebrow,.exp-group,.skill-group h3,.rq-label,.stat-label,.contact-link .label,
-.sys-wwm-label,.applied-badge,.ways-track .track-sub,.sys-tier,.pub-badge,.hero-sub{
-  text-transform:none;letter-spacing:0;font-family:var(--font-mono);font-weight:500}
-.stat-label,.contact-link .label{font-size:.68rem;color:var(--muted)}
-.exp-group{font-size:.74rem;color:var(--muted)}
-.skill-group h3{font-size:.74rem;color:var(--muted)}
-.sys-wwm-label{font-size:.68rem;color:var(--muted)}
-.rq-label{font-size:.7rem;color:var(--muted)}
-/* Chips and buttons read as instruments, not decoration */
-.btn,.contact-actions a,.contact-actions button,.chip-intent,.meeting-type,.nav-links a,.tabbar a{
-  font-family:var(--font-mono);font-weight:500;letter-spacing:0}
-.btn{border-radius:6px;font-size:.8rem}
-.btn-primary:hover{transform:none;box-shadow:none;background:var(--accent-hover)}
-.btn-outline:hover{transform:none;background:rgba(var(--ink-rgb),.035)}
-.badge-phd{background:transparent;border:1px solid var(--border);color:var(--text2);
-  font-family:var(--font-mono);font-weight:400;font-size:.72rem;border-radius:4px;letter-spacing:0}
-.badge-phd .pulse{background:var(--sig)}
-.sys-metrics span{font-family:var(--font-mono);color:var(--sig);background:rgba(var(--sig-rgb),.07);
-  border:1px solid rgba(var(--sig-rgb),.2);border-radius:4px;font-size:.7rem}
-.sys-stack span,.applied-tags span,.skill-tags span{font-family:var(--font-mono);border-radius:3px;
-  background:transparent;font-size:.68rem;color:var(--muted)}
-.pub-badge{background:rgba(var(--sig-rgb),.07);border:1px solid rgba(var(--sig-rgb),.22);color:var(--sig);border-radius:4px}
-.timeline-item .meta{color:var(--muted);font-size:.74rem}
-.sys-tier{font-size:.64rem;font-weight:500}
-/* Hairlines instead of a shadow under every card */
-.about-highlight,.topic-card,.way-card,.community-card,.skill-group,.rq,.pub-card,.applied-card,
-.contact-link,.other-work,.edu-static li{box-shadow:none}
-.sys-card:hover,.applied-card:hover,.topic-card:hover,.contact-link:hover,.way-card:hover,.community-card:hover{
-  transform:none;box-shadow:none;border-color:var(--text2)}
-.stat-card:hover{transform:none}
-/* Motion: one quiet entrance, nothing per-section */
-.js .reveal{opacity:1;transform:none;transition:none}
-.hero-text>*{animation:mono-in .6s cubic-bezier(.22,1,.36,1) both}
-.hero-text>*:nth-child(2){animation-delay:.04s}
-.hero-text>*:nth-child(3){animation-delay:.08s}
-.hero-text>*:nth-child(4){animation-delay:.12s}
-.hero-text>*:nth-child(n+5){animation-delay:.16s}
-.hero-photo{animation:mono-in .7s cubic-bezier(.22,1,.36,1) both;animation-delay:.1s}
-@keyframes mono-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hero-text>*,.hero-photo{animation:none}}
-/* Hero: role rows in place of a run-on meta line */
-.hero-roles{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.2rem;max-width:560px;margin:0 0 1.3rem;font-size:.84rem}
-.hero-roles>div{display:contents}
-.hero-roles dt{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);padding-top:.25rem;white-space:nowrap}
-.hero-roles dd{color:var(--text);line-height:1.5}
-.hero-roles dd a{color:var(--text);border-bottom:1px solid rgba(var(--accent-rgb),.35)}
-.hero-roles dd a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.hero-loc{color:var(--text2);font-weight:400}
-.hero-headline{font-family:var(--font-serif);font-weight:400;font-size:1.3rem;color:var(--text2);font-style:italic}
-/* Project figures carry a plain-English line */
-.sys-fig figcaption{font-family:var(--font-body);font-size:.8rem;color:var(--text2);line-height:1.55;
-  margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line)}
-/* Section rhythm */
-section{padding:4.2rem 2rem}
-.section-title{font-size:1.9rem}
-.sys-heading{font-size:2rem}
-.timeline-item h3,.pub-card h3,.sys-card h3{font-weight:600}
-/* ---------- Desktop: left rail (the tab bar's twin) ---------- */
-.rail{display:none}
-@media(min-width:1180px){
-  .rail{display:block;position:fixed;left:2.2rem;top:50%;transform:translateY(-50%);z-index:900;width:168px}
-  .rail-home{display:block;font-family:var(--font-serif);font-size:1rem;font-weight:600;color:var(--text);margin-bottom:1.3rem;letter-spacing:-.02em}
-  .rail ol{list-style:none;margin:0 0 1.2rem;padding:0}
-  .rail ol a{display:flex;gap:.65rem;align-items:baseline;font-family:var(--font-mono);font-size:.76rem;
-    color:var(--muted);padding:.34rem 0 .34rem .75rem;border-left:2px solid var(--line);transition:color .2s ease,border-color .2s ease}
-  .rail ol a:hover{color:var(--text)}
-  .rail ol a.active{color:var(--text);border-left-color:var(--sig)}
-  .rail-n{font-size:.68rem;color:var(--muted);transition:color .2s ease}
-  .rail ol a.active .rail-n{color:var(--sig)}
-  .rail-top{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
-  .rail-top:hover{color:var(--text)}
-  .nav-logo,.nav-links a:not(.btn-resume){display:none}
-  .nav{justify-content:flex-end;padding:1rem 2rem}
-  .nav-links{gap:1rem}
-  .hero{padding-top:7rem}
-  section,.hero,.stats-strip,footer,.edu-static,#education{padding-left:14rem}
-  .back-top{display:none}
-}
-@media(min-width:1620px){
-  .rail{left:calc((100vw - 1100px)/2 - 205px)}
-  section,.hero,.stats-strip,footer,.edu-static,#education{padding-left:2rem}
-}
-/* ---------- Projects as rows, figure beside the text ---------- */
-@media(min-width:1024px){
-  .sys-grid{grid-template-columns:1fr;gap:0}
-  .sys-card{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:2.6rem;align-items:start;
-    background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:2.6rem 0;overflow:visible}
-  .sys-card:first-child{border-top:0;padding-top:.8rem}
-  .sys-fig{grid-column:1;grid-row:1 / span 2;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:1.5rem 1.2rem 1.2rem}
-  .sys-tier{grid-column:2;grid-row:1;position:static;justify-self:start;border-radius:999px;
-    padding:.22rem .7rem;margin-bottom:.75rem}
-  .sys-card-body{grid-column:2;grid-row:2;padding:0}
-  .sys-fig+.sys-card-body{padding-top:0}
-  .sys-wwm{grid-template-columns:auto minmax(0,1fr);gap:.6rem 1.1rem;border-top:1px solid var(--line);padding-top:1rem}
-  .sys-wwm-col{display:contents}
-  .sys-wwm-col:not(:last-child)::after{display:none}
-  .sys-wwm-label{text-align:right;padding-top:.1rem}
-  .sys-wwm-text{font-size:.8rem}
-}
-/* --- refinements --- */
-section{padding-top:3.4rem;padding-bottom:3.4rem}
-.hero-roles dt{text-align:right}
-@media(max-width:768px){.hero-roles dt{text-align:left}}
-@media(min-width:1024px){
-  .sys-card{padding:2.2rem 0}
-  .sys-fig{position:sticky;top:5.5rem}
-}
-/* measure: keep prose under ~70 characters */
-.timeline-item ul,.timeline-item p,.about-text p,.rq ol,.rq-core,.sys-subtitle,.applied-subtitle,
-.section-sub,.topic-card p,.sys-note,.sys-private,.wake-note,.edu-static li{max-width:72ch}
-.badge-phd{color:var(--text);font-weight:400}
-@media(min-width:1180px){.hero-inner{max-width:960px;gap:3rem}}
-/* visible keyboard focus */
-:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:3px}
-.btn:focus-visible,.nav-links a.btn-resume:focus-visible{outline-offset:4px}
 </style>
 </head>
 <body>
@@ -695,10 +588,13 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <nav class="nav" id="nav">
   <a href="#" class="nav-logo" aria-label="Kareem Waly — home" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;letter-spacing:0;color:var(--text)">Kareem Waly<span style="color:var(--accent2)">.</span></a>
   <div class="nav-links" id="navLinks">
-    <a href="#about">About</a>
-    <a href="#systems">Work</a>
+    <a href="#about">My Story</a>
+    <a href="#systems">Systems</a>
+    <a href="#product">Product</a>
+    <a href="#publications">Publications</a>
     <a href="#experience">Experience</a>
-    <a href="#research-topics">Academic</a>
+    <a href="#research-topics">Research</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
     <a href="/files/Kareem_Waly_CV_ML_Engineer.pdf" target="_blank" rel="noopener" onclick="trackCV('view','industry')" class="btn-resume"><i class="fas fa-file-alt"></i> CV</a>
   </div>
@@ -708,16 +604,6 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
       <span></span><span></span><span></span>
     </div>
   </div>
-</nav>
-<nav class="rail" id="rail" aria-label="Sections">
-  <a class="rail-home" href="#hero">Kareem Waly</a>
-  <ol>
-    <li><a href="#systems" data-g="systems"><span class="rail-n">01</span>Work</a></li>
-    <li><a href="#experience" data-g="experience"><span class="rail-n">02</span>Experience</a></li>
-    <li><a href="#research-topics" data-g="research-topics"><span class="rail-n">03</span>Academic</a></li>
-    <li><a href="#contact" data-g="contact"><span class="rail-n">04</span>Contact</a></li>
-  </ol>
-  <a class="rail-top" href="#hero" data-g="hero">&uarr; top</a>
 </nav>
 
 <!-- 1. HERO -->
@@ -731,14 +617,9 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
       <div class="badge-phd"><span class="pulse"></span> <span id="badgeText" aria-live="off">Open to collaboration &middot; worldwide</span></div>
       <h1 class="hero-name">Kareem Waly</h1>
       <p class="hero-headline">Machine Learning Engineer &amp; AI Researcher</p>
+      <p class="hero-sub">Reliable Machine Learning &middot; Biomedical AI &middot; Multimodal &amp; Language Models</p>
       <p class="hero-desc">I build machine learning systems that work in real settings, and I study where they fail: how models generalize to data they have never seen, and how evaluation can reveal their limits. My work spans graph neural networks for drug&ndash;drug interaction prediction, multimodal language and speech models, and retrieval-augmented and agentic AI.</p>
-      <dl class="hero-roles">
-        <div><dt>Fields</dt><dd>Reliable machine learning, biomedical AI, multimodal and language models</dd></div>
-        <div><dt>Author</dt><dd>IEEE ASET 2025, graph neural networks for drug&ndash;drug interactions</dd></div>
-        <div><dt>Technical Program Chair</dt><dd><a href="https://indabax-egypt.com" target="_blank" rel="noopener">IndabaX Egypt</a></dd></div>
-        <div><dt>Co-founder</dt><dd><a href="https://ai-talents-curriculum.netlify.app/" target="_blank" rel="noopener">AI-Talents</a></dd></div>
-        <div><dt>M.Eng</dt><dd>University of Ottawa, full DEBI scholarship</dd></div>
-      </dl>
+      <p class="hero-proof"><strong>IEEE ASET 2025 author</strong> &middot; Technical Program Chair, IndabaX Egypt &middot; Co-founder, AI-Talents &middot; M.Eng, University of Ottawa (full DEBI scholarship)</p>
       <p class="hero-loc"><i class="fas fa-location-dot"></i> Based in Cairo, Egypt &middot; open to collaboration worldwide</p>
       <div class="hero-btns">
         <a href="/files/Kareem_Waly_CV_ML_Engineer.pdf" target="_blank" rel="noopener" onclick="trackCV('view','industry')" class="btn btn-primary"><i class="fas fa-file-alt"></i> View CV</a>
@@ -762,7 +643,7 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
     <div class="stat-card" data-target="1" data-idx="0">
       <div class="stat-spotlight"></div>
       <div class="stat-num">1</div>
-      <div class="stat-label">IEEE publication</div>
+      <div class="stat-label">IEEE Publication</div>
     </div>
     <div class="stat-card" data-target="5" data-idx="1">
       <div class="stat-spotlight"></div>
@@ -772,7 +653,7 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
     <div class="stat-card" data-target="4" data-idx="2">
       <div class="stat-spotlight"></div>
       <div class="stat-num">4</div>
-      <div class="stat-label">Flagship ML systems</div>
+      <div class="stat-label">Flagship ML Systems</div>
     </div>
     <div class="stat-card" data-target="2nd" data-idx="3">
       <div class="stat-spotlight"></div>
@@ -820,6 +701,7 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <!-- 3. SELECTED SYSTEMS -->
 <section id="systems" style="background:var(--bg2)">
   <div class="section-inner reveal">
+    <div class="sys-eyebrow">Selected Systems</div>
     <h2 class="sys-heading">Four systems: why each one matters.</h2>
     <p class="sys-subtitle">Not a projects gallery. These are the systems I stand behind &mdash; research-grade or production-ready, each with a clear reason to exist.</p>
     <div class="sys-grid">
@@ -834,21 +716,21 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <rect class="fg-acc" x="130" y="49" width="120" height="52" rx="8"/><text class="fg-t" x="190" y="71" text-anchor="middle">Shared GNN encoder</text><text class="fg-s" x="190" y="87" text-anchor="middle">GINEConv × 4 layers</text>
 <path class="fg-l" d="M250 68 C274 68 274 42 296 42" marker-end="url(#ar1)"/><path class="fg-l" d="M250 82 C274 82 274 108 296 108" marker-end="url(#ar1)"/>
 <rect class="fg-box" x="300" y="20" width="168" height="44" rx="8"/><text class="fg-t" x="384" y="38" text-anchor="middle">Interaction type</text><text class="fg-s" x="384" y="54" text-anchor="middle">DrugBank · 86 classes</text>
-<rect class="fg-box" x="300" y="86" width="168" height="44" rx="8"/><text class="fg-t" x="384" y="104" text-anchor="middle">Polypharmacy side effects</text><text class="fg-s" x="384" y="120" text-anchor="middle">TwoSides · multi-label</text></svg><figcaption>One shared encoder, two clinical questions: what kind of interaction two drugs have, and which side effects the pair is linked to.</figcaption></figure>
+<rect class="fg-box" x="300" y="86" width="168" height="44" rx="8"/><text class="fg-t" x="384" y="104" text-anchor="middle">Polypharmacy side effects</text><text class="fg-s" x="384" y="120" text-anchor="middle">TwoSides · multi-label</text></svg></figure>
         <div class="sys-card-body">
           <h3>Graph Neural Networks for Drug&ndash;Drug Interaction Prediction</h3>
           <p class="sys-hook">Two-layer GNN over a shared molecular encoder. Layer 1 predicts the DrugBank interaction type (86 classes). Layer 2 predicts TwoSides polypharmacy side effects (multi-label). Builds on my IEEE ASET 2025 paper; the metrics below come from this repository, not the paper.</p>
           <div class="sys-wwm">
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it exists</div>
+              <div class="sys-wwm-label">Why It Exists</div>
               <div class="sys-wwm-text">Most DDI systems answer only one clinical question and validate only on warm splits that mask novel-drug generalization.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">What it does</div>
+              <div class="sys-wwm-label">What It Does</div>
               <div class="sys-wwm-text">Edge-aware GINEConv encoder (4 layers, weight-tied) + bilinear co-attention head for relation type; same encoder frozen + multi-label sigmoid head for side effects.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it matters</div>
+              <div class="sys-wwm-label">Why It Matters</div>
               <div class="sys-wwm-text">Two complementary clinical questions answered by one model. Honest warm + cold-drug evaluation. Reproducible pipeline and a live demo.</div>
             </div>
           </div>
@@ -876,21 +758,21 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <rect class="fg-acc" x="230" y="51" width="104" height="48" rx="8"/><text class="fg-t" x="282" y="72" text-anchor="middle">Fusion</text><text class="fg-s" x="282" y="88" text-anchor="middle">cross-modal</text>
 <path class="fg-l" d="M334 68 C352 68 352 46 366 46" marker-end="url(#ar2)"/><path class="fg-l" d="M334 82 C352 82 352 104 366 104" marker-end="url(#ar2)"/>
 <rect class="fg-box" x="370" y="30" width="100" height="32" rx="8"/><text class="fg-t" x="420" y="50" text-anchor="middle">Sentiment</text>
-<rect class="fg-box" x="370" y="88" width="100" height="32" rx="8"/><text class="fg-t" x="420" y="108" text-anchor="middle">Emotion</text></svg><figcaption>Words, tone of voice and facial expression are read together, so sarcasm and contradiction do not slip past the model.</figcaption></figure>
+<rect class="fg-box" x="370" y="88" width="100" height="32" rx="8"/><text class="fg-t" x="420" y="108" text-anchor="middle">Emotion</text></svg></figure>
         <div class="sys-card-body">
           <h3>Multimodal Sentiment &amp; Emotion System</h3>
           <p class="sys-hook">Combines text, audio and visual signals for sentiment and emotion recognition, with emphasis on English&ndash;Arabic settings.</p>
           <div class="sys-wwm">
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it exists</div>
+              <div class="sys-wwm-label">Why It Exists</div>
               <div class="sys-wwm-text">Text-only sentiment analysis is flat — it misses sarcasm, tone, and facial contradiction that multimodal signals capture.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">What it does</div>
+              <div class="sys-wwm-label">What It Does</div>
               <div class="sys-wwm-text">CMU-MOSI (DeBERTa + Whisper + ViT), MELD (BERT + MFCC + CNN) and Arabic sentiment (AraBERT + MFCC).</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it matters</div>
+              <div class="sys-wwm-label">Why It Matters</div>
               <div class="sys-wwm-text">Examines representation choices, modality alignment and modality availability; evaluations kept dataset-specific. Live Gradio demos.</div>
             </div>
           </div>
@@ -914,21 +796,21 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <rect class="fg-acc" x="168" y="45" width="132" height="52" rx="8"/><text class="fg-t" x="234" y="67" text-anchor="middle">Transfer-learned CNN</text><text class="fg-s" x="234" y="83" text-anchor="middle">tumor classification</text>
 <path class="fg-l" d="M300 71 L346 71" marker-end="url(#ar3)"/>
 <rect x="350" y="18" width="92" height="106" rx="8" fill="#0f172a"/><ellipse cx="396" cy="71" rx="34" ry="42" fill="#475569"/><ellipse cx="396" cy="71" rx="26" ry="33" fill="#94a3b8"/><circle cx="406" cy="59" r="7" fill="#e2e8f0"/><rect x="350" y="18" width="92" height="106" rx="8" fill="url(#cam3)"/>
-<text class="fg-s" x="396" y="140" text-anchor="middle">Grad-CAM + confidence</text></svg><figcaption>A scan goes in, a tumor/no-tumor call comes out with the confidence behind it, for a clinician to accept or reject.</figcaption></figure>
+<text class="fg-s" x="396" y="140" text-anchor="middle">Grad-CAM + confidence</text></svg></figure>
         <div class="sys-card-body">
           <h3>Brain Tumor MRI Classifier</h3>
           <p class="sys-hook">A CNN that triages MRI slices for tumor presence with clinician-readable confidence — deployed as a Gradio space for non-technical validation.</p>
           <div class="sys-wwm">
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it exists</div>
+              <div class="sys-wwm-label">Why It Exists</div>
               <div class="sys-wwm-text">Radiology backlogs delay diagnosis — an automated first-pass helps prioritize urgent cases.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">What it does</div>
+              <div class="sys-wwm-label">What It Does</div>
               <div class="sys-wwm-text">Transfer-learned CNN on curated MRI data. End-to-end: image reading → classification → confidence output with Grad-CAM visualization.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it matters</div>
+              <div class="sys-wwm-label">Why It Matters</div>
               <div class="sys-wwm-text">Accessible to non-ML radiologists via a web interface; a technology can accelerate, not replace, clinical review.</div>
             </div>
           </div>
@@ -956,21 +838,21 @@ section{padding-top:3.4rem;padding-bottom:3.4rem}
 <rect class="fg-acc" x="306" y="58" width="84" height="34" rx="8"/><text class="fg-t" x="348" y="73" text-anchor="middle">Qwen2.5-7B</text><text class="fg-s" x="348" y="86" text-anchor="middle">Instruct</text>
 <path class="fg-l" d="M390 75 L402 75" marker-end="url(#ar4)"/>
 <path class="fg-box" d="M406 40 h52 l12 12 v58 h-64 z"/><line class="fg-l" x1="414" y1="60" x2="456" y2="60"/><line class="fg-l" x1="414" y1="70" x2="448" y2="70"/><line class="fg-l" x1="414" y1="80" x2="456" y2="80"/><line class="fg-l" x1="414" y1="90" x2="440" y2="90"/><text class="fg-cite" x="451" y="93">[1]</text>
-<text class="fg-s" x="438" y="126" text-anchor="middle">Cited summary</text></svg><figcaption>Two million lines of system logs, searched by meaning as well as by keyword, then summarized with the evidence attached.</figcaption></figure>
+<text class="fg-s" x="438" y="126" text-anchor="middle">Cited summary</text></svg></figure>
         <div class="sys-card-body">
           <h3>Hybrid RAG Pipeline for Log Forensics</h3>
           <p class="sys-hook">A five-stage dense+sparse retrieval pipeline that turns 2 million lines of HDFS system logs into incident summaries grounded in retrieved evidence.</p>
           <div class="sys-wwm">
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it exists</div>
+              <div class="sys-wwm-label">Why It Exists</div>
               <div class="sys-wwm-text">Log analysis at scale is manual and error-prone; traditional search fails on unstructured, noisy operational data.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">What it does</div>
+              <div class="sys-wwm-label">What It Does</div>
               <div class="sys-wwm-text">BM25 + fine-tuned BGE hybrid retrieval with per-query-type score fusion; Qwen2.5-7B-Instruct drafts incident summaries that cite retrieved log evidence.</div>
             </div>
             <div class="sys-wwm-col">
-              <div class="sys-wwm-label">Why it matters</div>
+              <div class="sys-wwm-label">Why It Matters</div>
               <div class="sys-wwm-text">MAP 0.3359 vs. 0.2955 for BM25 (+13.7%) on 201 held-out queries (paired t-test, p &lt; 0.001); incident summaries cite retrieved log evidence.</div>
             </div>
           </div>
@@ -1617,11 +1499,10 @@ function trackCV(kind,which){
 /* Phone bottom bar: jump to a group of sections and highlight the one in view */
 (function(){
   var bar=document.getElementById('tabbar'); if(!bar) return;
-  /* document order matters: the last section above the fold line wins */
   var groups={hero:'hero',statsStrip:'hero',about:'hero',systems:'systems',product:'systems',publications:'systems',
-    experience:'experience',recommendations:'experience',skills:'experience',
-    'research-topics':'research-topics',education:'research-topics',contact:'contact'};
-  var ids=Object.keys(groups), links=document.querySelectorAll('#tabbar a,#rail a[data-g]'), nav=document.getElementById('nav'), ticking=false;
+    experience:'experience',recommendations:'experience','research-topics':'research-topics',education:'research-topics',
+    skills:'experience',contact:'contact'};
+  var ids=Object.keys(groups), links=bar.querySelectorAll('a'), nav=document.getElementById('nav'), ticking=false;
   function setActive(g){links.forEach(function(a){var on=a.getAttribute('data-g')===g;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
   function spy(){
     ticking=false; var line=window.innerHeight*0.35, cur='hero';
