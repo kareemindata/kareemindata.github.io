@@ -45,6 +45,7 @@
   "knowsAbout": [
     "Machine Learning", "Deep Learning", "Arabic NLP", "Multimodal AI",
     "Graph Neural Networks", "Retrieval-Augmented Generation", "Drug-Drug Interaction Prediction",
+    "Stochastic Optimization", "Decision-Focused Learning",
     "Sentiment Analysis", "Emotion Recognition", "Large Language Models",
     "PyTorch", "PyTorch Geometric", "DeBERTa", "AraBERT", "Whisper", "MLOps"
   ],
@@ -226,7 +227,7 @@
 <section id="systems" style="background:var(--bg2)">
   <div class="section-inner reveal">
     <div class="sys-eyebrow">Selected Systems</div>
-    <h2 class="sys-heading">Four systems: why each one matters.</h2>
+    <h2 class="sys-heading">Five systems: why each one matters.</h2>
     <p class="sys-subtitle">Not a projects gallery. These are the systems I stand behind &mdash; research-grade or production-ready, each with a clear reason to exist.</p>
     <div class="sys-grid">
 
@@ -388,6 +389,51 @@
             <a href="https://github.com/kareemindata/hybrid-rag-log-forensics" target="_blank" rel="noopener"><i class="fab fa-github"></i> View Code</a>
           </div>
           <p class="wake-note"><i class="fas fa-clock"></i> Demos run on free Hugging Face hardware: if one is asleep, it wakes up in about 30 seconds.</p>
+        </div>
+      </div>
+
+      <div class="sys-card" id="sys-decisionops">
+        <span class="sys-tier sys-tier--ops">Flagship &middot; Decision Optimization</span>
+        <figure class="sys-fig"><svg viewBox="0 0 480 150" role="img" aria-label="Diagram: Walmart M5 sales feed LightGBM quantile forecasts, which become demand and lead-time scenarios; a joint MILP orders all products under a shared budget, and a daily simulator measures realized cost"><defs><marker id="ar5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="fg-ar"/></marker></defs><rect class="fg-box" x="6" y="55" width="70" height="40" rx="8"/><text class="fg-t" x="41" y="72" text-anchor="middle">M5 sales</text><text class="fg-s" x="41" y="86" text-anchor="middle">200 SKUs</text>
+<path class="fg-l" d="M76 75 L88 75" marker-end="url(#ar5)"/>
+<rect class="fg-box" x="90" y="55" width="94" height="40" rx="8"/><text class="fg-t" x="137" y="72" text-anchor="middle">Forecasts</text><text class="fg-s" x="137" y="86" text-anchor="middle">LightGBM quantiles</text>
+<path class="fg-l" d="M184 75 L196 75" marker-end="url(#ar5)"/>
+<rect class="fg-box" x="198" y="55" width="86" height="40" rx="8"/><text class="fg-t" x="241" y="72" text-anchor="middle">Scenarios</text><text class="fg-s" x="241" y="86" text-anchor="middle">demand + delays</text>
+<path class="fg-l" d="M284 75 L296 75" marker-end="url(#ar5)"/>
+<rect class="fg-box" x="298" y="8" width="74" height="26" rx="8"/><text class="fg-s" x="335" y="24" text-anchor="middle">shared budget</text>
+<path class="fg-l" d="M335 34 L335 46" marker-end="url(#ar5)"/>
+<rect class="fg-acc" x="298" y="50" width="74" height="50" rx="8"/><text class="fg-t" x="335" y="72" text-anchor="middle">Joint MILP</text><text class="fg-s" x="335" y="87" text-anchor="middle">SAA · CVaR</text>
+<path class="fg-l" d="M372 75 L384 75" marker-end="url(#ar5)"/>
+<rect class="fg-box" x="386" y="55" width="88" height="40" rx="8"/><text class="fg-t" x="430" y="72" text-anchor="middle">Simulator</text><text class="fg-s" x="430" y="86" text-anchor="middle">realized cost</text>
+<text class="fg-s" x="241" y="122" text-anchor="middle">copula + supplier shocks</text><text class="fg-s" x="430" y="122" text-anchor="middle">26 held-out weeks</text></svg></figure>
+        <div class="sys-card-body">
+          <h3>Retail DecisionOps: Inventory Decisions Under Uncertainty</h3>
+          <p class="sys-hook">A research platform that judges forecasting models by the inventory decisions they produce, not by forecast accuracy alone. Probabilistic forecasts feed a stochastic MILP that orders 200 Walmart products under a shared budget; a daily simulator measures the realized cost on 26 held-out weeks.</p>
+          <div class="sys-wwm">
+            <div class="sys-wwm-col">
+              <div class="sys-wwm-label">Why It Exists</div>
+              <div class="sys-wwm-text">Forecasts are graded on accuracy, but stores lose money on decisions: what to order when budget, storage and supplier delays are shared across products.</div>
+            </div>
+            <div class="sys-wwm-col">
+              <div class="sys-wwm-label">What It Does</div>
+              <div class="sys-wwm-text">LightGBM quantile forecasts &rarr; demand and lead-time scenarios &rarr; joint SAA/CVaR MILP (HiGHS) with budget, storage, MOQ and fixed costs &rarr; daily lost-sales simulator with common random numbers.</div>
+            </div>
+            <div class="sys-wwm-col">
+              <div class="sys-wwm-label">Why It Matters</div>
+              <div class="sys-wwm-text">Joint optimization cuts cost 32&ndash;49% against base stock in every scenario. A more accurate point forecast loses to that baseline once the budget binds. Decision-focused learning is reported as an honest negative result.</div>
+            </div>
+          </div>
+          <div class="sys-metrics"><span>&minus;49% cost vs. base stock</span> &middot; <span>+690/week from joint allocation</span> &middot; <span>200 SKUs &middot; 26 held-out weeks</span> &middot; <span>0 constraint violations</span></div>
+          <figure class="sys-gap"><svg viewBox="0 0 480 64" role="img" aria-label="Chart: the extra weekly saving from allocating the budget jointly is zero when the budget is slack and 690 per week when the budget is cut to 40%">
+<text class="fg-s" x="0" y="20">Budget slack</text><rect class="fg-track" x="150" y="9" width="270" height="14" rx="3"/><rect class="fg-bar" x="150" y="9" width="3" height="14" rx="1.5"/><text class="fg-t" x="162" y="20">+0 / week</text>
+<text class="fg-s" x="0" y="48">Budget cut to 40%</text><rect class="fg-track" x="150" y="37" width="270" height="14" rx="3"/><rect class="fg-bar" x="150" y="37" width="260" height="14" rx="3"/><text class="fg-t" x="416" y="48">+690</text>
+</svg></figure>
+          <p class="sys-note"><strong>Why the gap:</strong> with money to spare, ordering each product on its own is already close to optimal, so coordinating them adds nothing beyond smarter lot sizing. Once the budget is about 1.5&times; overcommitted, every unit bought for one product is a unit denied to another, and joint allocation starts to pay, as the KKT conditions of the budget-coupled newsvendor predict. Demand is real M5 sales; costs, budgets and lead times are documented synthetic scenarios.</p>
+          <div class="sys-stack"><span>Python</span> &middot; <span>LightGBM</span> &middot; <span>SciPy / HiGHS MILP</span> &middot; <span>SAA &middot; CVaR</span> &middot; <span>Decision-focused learning</span> &middot; <span>M5</span></div>
+          <div class="sys-actions">
+            <a href="https://github.com/kareemindata/retail-decisionops#results-on-m5" target="_blank" rel="noopener"><i class="fas fa-chart-line"></i> Results &amp; figures</a>
+            <a href="https://github.com/kareemindata/retail-decisionops" target="_blank" rel="noopener"><i class="fab fa-github"></i> View Code</a>
+          </div>
         </div>
       </div>
 
@@ -787,7 +833,8 @@ function trackCV(kind,which){
       }
     });
   },{threshold:0.3});
-  statsObs.observe(document.getElementById('statsStrip'));
+  const statsStrip=document.getElementById('statsStrip');
+  if(statsStrip)statsObs.observe(statsStrip);
   cards.forEach(card=>{
     const spotlight=card.querySelector('.stat-spotlight');
     const idx=parseInt(card.dataset.idx,10);
