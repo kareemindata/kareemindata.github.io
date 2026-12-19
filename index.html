@@ -857,7 +857,9 @@ function trackCV(kind,which){
   <a href="#hero" data-g="hero"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
   <a href="#systems" data-g="systems"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Work</span></a>
   <a href="#experience" data-g="experience"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Experience</span></a>
-  <a href="research.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Academic</span></a>
+  <a href="research.html"><i class="fas fa-flask" aria-hidden="true"></i><span>Research</span></a>
+  <a href="education.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Education</span></a>
+  <a href="recommendations.html" aria-label="Recommendations"><i class="fas fa-quote-left" aria-hidden="true"></i><span>Recs</span></a>
   <a href="#contact" data-g="contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a>
 </nav>
 <script>
@@ -883,6 +885,18 @@ function trackCV(kind,which){
     window.scrollTo({top:top,behavior:'smooth'}); setActive(a.getAttribute('data-g'));
   });});
   spy();
+})();
+</script>
+<script>
+/* Diagrams animate only while they are on screen, and only if motion is welcome */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var figs=document.querySelectorAll('.sys-fig,.sys-gap');
+  if(!figs.length||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){e.target.classList.toggle('in-view',e.isIntersecting);});
+  },{rootMargin:'0px 0px -12% 0px',threshold:0.25});
+  figs.forEach(function(f){io.observe(f);});
 })();
 </script>
 </body>
