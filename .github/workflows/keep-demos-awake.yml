@@ -1,0 +1,35 @@
+name: Keep demos awake
+
+# Free Hugging Face Spaces go to sleep after 48 hours without a visit.
+# Once a day, send a plain GET to each running demo so the links in the
+# portfolio and the CVs keep working. No secrets, no deploy.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Visit the running Spaces
+        run: |
+          failed=0
+          for name in hybrid-rag-log-forensics ddi-risk-explorer brain-tumor-mri-detection; do
+            for url in "https://kareem-khaled-${name}.hf.space/" "https://huggingface.co/spaces/kareem-khaled/${name}"; do
+              code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 60 --retry 3 --retry-delay 20 "$url" || echo 000)
+              echo "${code}  ${url}"
+              case "$url" in
+                *.hf.space/) [ "$code" = "200" ] || failed=1 ;;
+              esac
+            done
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "::warning::At least one demo did not answer with 200. Check its status on huggingface.co."
+            exit 1
+          fi
