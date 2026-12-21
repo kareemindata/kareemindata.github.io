@@ -57,8 +57,6 @@ a{color:var(--accent);text-decoration:none}
   <div class="tab active" onclick="show(0)">Hybrid RAG &middot; Log Forensics</div>
   <div class="tab" onclick="show(1)">DDI Risk Explorer</div>
   <div class="tab" onclick="show(2)">Brain Tumor MRI</div>
-  <div class="tab" onclick="show(3)">MELD Emotion <span class="tab-status">asleep</span></div>
-  <div class="tab" onclick="show(4)">CMU-MOSI Sentiment <span class="tab-status">offline</span></div>
 </div>
 
 <p class="note" style="text-align:center;margin:0 auto 1rem">These demos run on free Hugging Face hardware. If a demo is asleep, it can take a minute to wake up: keep the page open.</p>
@@ -100,36 +98,6 @@ a{color:var(--accent);text-decoration:none}
   </div>
   <p class="note">Upload a brain MRI slice for a healthy/tumor prediction with a Grad-CAM overlay. For research and education only; not a diagnostic tool.</p>
 </div>
-
-<div class="panel" id="p3" data-space="kareem-khaled/meld-emotion" data-title="MELD Emotion">
-  <div class="model-info">
-    <div class="info-chip"><strong>1.99M</strong> params</div>
-    <div class="info-chip">Emotion <strong>62.87%</strong></div>
-    <div class="info-chip">Sentiment <strong>68.93%</strong></div>
-    <div class="info-chip">Audio: MFCC · Text: BERT · Visual: CNN</div>
-  </div>
-  <div class="status-box">
-    <p class="status-title"><i class="fas fa-moon"></i> This demo is asleep</p>
-    <p>The free Hugging Face plan keeps only three demos running, so this one sleeps between visits. Opening it on Hugging Face may take a minute to wake it, and at busy times it may not start.</p>
-    <a class="status-btn" href="https://huggingface.co/spaces/kareem-khaled/meld-emotion" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Open the MELD demo on Hugging Face</a>
-  </div>
-  <p class="note">The demo takes a video and returns one of 7 emotions plus 3-class sentiment.</p>
-</div>
-
-<div class="panel" id="p4" data-space="kareem-khaled/mosi-sentiment" data-title="CMU-MOSI Sentiment">
-  <div class="model-info">
-    <div class="info-chip"><strong>71.49M</strong> params</div>
-    <div class="info-chip">Acc <strong>80.06%</strong></div>
-    <div class="info-chip">F1 <strong>0.8012</strong></div>
-    <div class="info-chip">Text: DeBERTa · Audio: Whisper · Visual: ViT</div>
-  </div>
-  <div class="status-box">
-    <p class="status-title"><i class="fas fa-power-off"></i> Demo offline</p>
-    <p>The CMU-MOSI demo is offline for now. The results above come from the trained model. The code is private; a walkthrough is available on request.</p>
-    <a class="status-btn" href="mailto:kw.kareemwaly@gmail.com?subject=Request%20access%3A%20CMU-MOSI%20Multimodal%20Sentiment&amp;body=Hi%20Kareem%2C%0A%0AI%27d%20like%20to%20request%20a%20code%20walkthrough%20of%20the%20CMU-MOSI%20multimodal%20sentiment%20model%20referenced%20on%20your%20portfolio.%0A%0AThanks."><i class="fas fa-envelope"></i> Request a code walkthrough</a>
-  </div>
-</div>
-
 
 <script>
 function show(i){
