@@ -38,6 +38,11 @@ a{color:var(--accent);text-decoration:none}
 .status-box .status-title i{color:var(--accent);margin-right:.4rem}
 .status-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border-radius:8px;padding:.6rem 1rem;font-size:.875rem;font-weight:500}
 .status-btn:hover{opacity:.9}
+.status-btn.secondary{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.status-btn.secondary:hover{border-color:var(--accent);color:var(--text)}
+.status-acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.tab-status.live{color:#16a34a;border-color:rgba(22,163,74,.4)}
+.status-box.checking p{color:var(--muted)}
 @media(max-width:600px){.model-info{flex-direction:column}.space-frame{height:500px}.tab{padding:.7rem 1rem;font-size:.8rem}}
 </style>
 </head>
@@ -58,7 +63,7 @@ a{color:var(--accent);text-decoration:none}
 
 <p class="note" style="text-align:center;margin:0 auto 1rem">These demos run on free Hugging Face hardware. If a demo is asleep, it can take a minute to wake up: keep the page open.</p>
 
-<div class="panel active" id="p0">
+<div class="panel active" id="p0" data-space="kareem-khaled/hybrid-rag-log-forensics" data-title="Hybrid RAG">
   <div class="model-info">
     <div class="info-chip">MAP <strong>0.3359</strong> vs. 0.2955 BM25</div>
     <div class="info-chip"><strong>+13.7%</strong> MAP over BM25</div>
@@ -71,7 +76,7 @@ a{color:var(--accent);text-decoration:none}
   <p class="note">Run a pre-generated SRE query to compare BM25, dense and hybrid retrieval, and read the incident summary written from the retrieved logs. <a href="https://github.com/kareemindata/hybrid-rag-log-forensics" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="writing/rag-significance.html">Write-up</a></p>
 </div>
 
-<div class="panel" id="p1">
+<div class="panel" id="p1" data-space="kareem-khaled/ddi-risk-explorer" data-title="DDI Risk Explorer">
   <div class="model-info">
     <div class="info-chip">Top-1 <strong>96.39%</strong> warm split</div>
     <div class="info-chip">Top-1 <strong>64.14%</strong> held-out drugs</div>
@@ -84,7 +89,7 @@ a{color:var(--accent);text-decoration:none}
   <p class="note">Enter two drugs as SMILES to get the predicted DrugBank interaction type and TwoSides side-effect scores. Research demo, not clinically validated. <a href="projects/ddi-risk-explorer/Demo.html">Guided story demo</a> &middot; <a href="writing/ddi-generalization-gap.html">Write-up</a></p>
 </div>
 
-<div class="panel" id="p2">
+<div class="panel" id="p2" data-space="kareem-khaled/brain-tumor-mri-detection" data-title="Brain Tumor MRI">
   <div class="model-info">
     <div class="info-chip">EfficientNet-B4 &middot; transfer learning</div>
     <div class="info-chip">Healthy vs. tumor</div>
@@ -96,7 +101,7 @@ a{color:var(--accent);text-decoration:none}
   <p class="note">Upload a brain MRI slice for a healthy/tumor prediction with a Grad-CAM overlay. For research and education only; not a diagnostic tool.</p>
 </div>
 
-<div class="panel" id="p3">
+<div class="panel" id="p3" data-space="kareem-khaled/meld-emotion" data-title="MELD Emotion">
   <div class="model-info">
     <div class="info-chip"><strong>1.99M</strong> params</div>
     <div class="info-chip">Emotion <strong>62.87%</strong></div>
@@ -111,7 +116,7 @@ a{color:var(--accent);text-decoration:none}
   <p class="note">The demo takes a video and returns one of 7 emotions plus 3-class sentiment.</p>
 </div>
 
-<div class="panel" id="p4">
+<div class="panel" id="p4" data-space="kareem-khaled/mosi-sentiment" data-title="CMU-MOSI Sentiment">
   <div class="model-info">
     <div class="info-chip"><strong>71.49M</strong> params</div>
     <div class="info-chip">Acc <strong>80.06%</strong></div>
@@ -131,6 +136,92 @@ function show(i){
   document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
   document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('active',j===i));
 }
+</script>
+<script>
+/* The tab labels and panels above are the last known state, written into the page.
+   Ask Hugging Face what is actually true and correct them, so the page keeps
+   telling the truth as Spaces start, sleep or stop, with no redeploy. */
+(function(){
+  if(!window.fetch) return;
+  var RUN={RUNNING:1,RUNNING_BUILDING:1,RUNNING_APP_STARTING:1};
+  var WAKE={SLEEPING:1,BUILDING:1,APP_STARTING:1};
+  var panels=[].slice.call(document.querySelectorAll('.panel[data-space]'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+
+  function region(panel){return panel.querySelector('.space-frame,.status-box');}
+  function pill(i,text,live){
+    var t=tabs[i]; if(!t) return;
+    var s=t.querySelector('.tab-status');
+    if(!text){ if(s) s.remove(); return; }
+    if(!s){ s=document.createElement('span'); s.className='tab-status'; t.appendChild(s); }
+    s.textContent=text; s.classList.toggle('live',!!live);
+  }
+  function embed(panel){
+    var r=region(panel); if(!r) return;
+    if(r.classList.contains('space-frame')) return;          /* already embedded */
+    var sub=panel.dataset.space.replace('/','-');
+    var d=document.createElement('div');
+    d.className='space-frame';
+    d.innerHTML='<iframe src="https://'+sub+'.hf.space" loading="lazy" title="'+panel.dataset.title+' Demo"></iframe>';
+    r.replaceWith(d);
+  }
+  function box(panel,html){
+    var r=region(panel); if(!r) return;
+    var d=document.createElement('div'); d.className='status-box'; d.innerHTML=html;
+    r.replaceWith(d);
+  }
+  function sleeping(panel,i){
+    var saved=panel.dataset.saved;
+    if(saved){ box(panel,saved); }
+    else{
+      box(panel,'<p class="status-title"><i class="fas fa-moon"></i> This demo is asleep</p>'+
+        '<p>The free Hugging Face plan lets a demo sleep when nobody is using it. Waking it takes about a minute.</p>'+
+        '<div class="status-acts"><button class="status-btn" type="button" data-wake="1">'+
+        '<i class="fas fa-play"></i> Wake it here</button>'+
+        '<a class="status-btn secondary" href="https://huggingface.co/spaces/'+panel.dataset.space+
+        '" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Open on Hugging Face</a></div>');
+    }
+    var b=panel.querySelector('[data-wake]');
+    if(!b){
+      var acts=panel.querySelector('.status-box');
+      if(acts){
+        var w=document.createElement('button');
+        w.className='status-btn'; w.type='button'; w.setAttribute('data-wake','1');
+        w.innerHTML='<i class="fas fa-play"></i> Wake it here';
+        w.style.marginRight='.6rem';
+        var existing=acts.querySelector('.status-btn');
+        if(existing) existing.classList.add('secondary');   /* keep one primary action */
+        acts.insertBefore(w,existing);
+        b=w;
+      }
+    }
+    if(b) b.addEventListener('click',function(){embed(panel);});
+    pill(i,'asleep',false);
+  }
+  panels.forEach(function(panel,i){
+    var r=region(panel);
+    if(r&&r.classList.contains('status-box')) panel.dataset.saved=r.innerHTML;  /* keep the written copy */
+    fetch('https://huggingface.co/api/spaces/'+panel.dataset.space,{cache:'no-store'})
+      .then(function(res){return res.ok?res.json():null;})
+      .then(function(d){
+        var stage=d&&d.runtime&&d.runtime.stage;
+        if(!stage) return;                      /* cannot tell: leave the page as written */
+        if(RUN[stage]){ embed(panel); pill(i,'live',true); }
+        else if(WAKE[stage]){ sleeping(panel,i); }
+        else{
+          if(!panel.dataset.saved){
+            box(panel,'<p class="status-title"><i class="fas fa-power-off"></i> Demo offline</p>'+
+              '<p>This demo is not serving at the moment. The results above come from the trained model.</p>'+
+              '<div class="status-acts"><a class="status-btn" href="https://huggingface.co/spaces/'+panel.dataset.space+
+              '" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> View the Space</a>'+
+              '<a class="status-btn secondary" href="mailto:kw.kareemwaly@gmail.com?subject=Demo%20access"><i class="fas fa-envelope"></i> Email me</a></div>');
+          } else { box(panel,panel.dataset.saved); }
+          pill(i,'offline',false);
+        }
+      })
+      .catch(function(){});
+  });
+})();
 </script>
 </body>
 </html>
