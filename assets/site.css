@@ -609,3 +609,8 @@ h1,h2,h3,h4{letter-spacing:-.02em}
   body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){.tabbar a{font-size:.5rem}}
+
+/* the hero stat card doubles as the way in to the live demos */
+.hero-stats a{color:inherit;display:block;border-radius:8px;transition:color .2s ease}
+.hero-stats a:hover .hs-n{color:var(--accent)}
+.hero-stats a:hover .hs-l{color:var(--text)}
