@@ -420,16 +420,16 @@
             </div>
             <div class="sys-wwm-col">
               <div class="sys-wwm-label">Why It Matters</div>
-              <div class="sys-wwm-text">Joint optimization cuts cost 32&ndash;49% against base stock in every scenario. A more accurate point forecast loses to that baseline once the budget binds. Decision-focused learning is reported as an honest negative result.</div>
+              <div class="sys-wwm-text">Joint optimization beats base stock in all 30 store&ndash;scenario combinations across ten Walmart stores (median &minus;39%), and the result survives correcting for stockout-censored demand. A more accurate point forecast loses to base stock in 16 of 30. A Lagrangian decomposition matches the MILP with a certified gap under 0.2%, up to 480&times; faster.</div>
             </div>
           </div>
-          <div class="sys-metrics"><span>&minus;49% cost vs. base stock</span> &middot; <span>+690/week from joint allocation</span> &middot; <span>200 SKUs &middot; 26 held-out weeks</span> &middot; <span>0 constraint violations</span></div>
+          <div class="sys-metrics"><span>10 stores &middot; 30/30 wins vs. base stock</span> &middot; <span>+690/week from joint allocation</span> &middot; <span>480&times; faster solver, gap &lt; 0.2%</span> &middot; <span>0 constraint violations</span></div>
           <figure class="sys-gap"><svg viewBox="0 0 480 64" role="img" aria-label="Chart: the extra weekly saving from allocating the budget jointly is zero when the budget is slack and 690 per week when the budget is cut to 40%">
 <text class="fg-s" x="0" y="20">Budget slack</text><rect class="fg-track" x="150" y="9" width="270" height="14" rx="3"/><rect class="fg-bar" x="150" y="9" width="3" height="14" rx="1.5"/><text class="fg-t" x="162" y="20">+0 / week</text>
 <text class="fg-s" x="0" y="48">Budget cut to 40%</text><rect class="fg-track" x="150" y="37" width="270" height="14" rx="3"/><rect class="fg-bar" x="150" y="37" width="260" height="14" rx="3"/><text class="fg-t" x="416" y="48">+690</text>
 </svg></figure>
           <p class="sys-note"><strong>Why the gap:</strong> with money to spare, ordering each product on its own is already close to optimal, so coordinating them adds nothing beyond smarter lot sizing. Once the budget is about 1.5&times; overcommitted, every unit bought for one product is a unit denied to another, and joint allocation starts to pay, as the KKT conditions of the budget-coupled newsvendor predict. Demand is real M5 sales; costs, budgets and lead times are documented synthetic scenarios.</p>
-          <div class="sys-stack"><span>Python</span> &middot; <span>LightGBM</span> &middot; <span>SciPy / HiGHS MILP</span> &middot; <span>SAA &middot; CVaR</span> &middot; <span>Decision-focused learning</span> &middot; <span>M5</span></div>
+          <div class="sys-stack"><span>Python</span> &middot; <span>LightGBM</span> &middot; <span>SciPy / HiGHS MILP</span> &middot; <span>SAA &middot; CVaR</span> &middot; <span>Lagrangian decomposition</span> &middot; <span>Decision-focused learning</span> &middot; <span>M5</span></div>
           <div class="sys-actions">
             <a href="https://github.com/kareemindata/retail-decisionops#results-on-m5" target="_blank" rel="noopener"><i class="fas fa-chart-line"></i> Results &amp; figures</a>
             <a href="https://github.com/kareemindata/retail-decisionops" target="_blank" rel="noopener"><i class="fab fa-github"></i> View Code</a>
