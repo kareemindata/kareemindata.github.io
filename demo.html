@@ -31,6 +31,13 @@ a{color:var(--accent);text-decoration:none}
 .space-frame{width:100%;height:700px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
 .space-frame iframe{width:100%;height:100%;border:none}
 .note{font-size:.8rem;color:var(--muted);margin-top:.8rem;text-align:center}
+.tab-status{font-size:.68rem;font-weight:500;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.05rem .45rem;margin-left:.35rem}
+.status-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;max-width:720px}
+.status-box p{font-size:.9rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.status-box .status-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.status-box .status-title i{color:var(--accent);margin-right:.4rem}
+.status-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border-radius:8px;padding:.6rem 1rem;font-size:.875rem;font-weight:500}
+.status-btn:hover{opacity:.9}
 @media(max-width:600px){.model-info{flex-direction:column}.space-frame{height:500px}.tab{padding:.7rem 1rem;font-size:.8rem}}
 </style>
 </head>
@@ -42,36 +49,80 @@ a{color:var(--accent);text-decoration:none}
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="show(0)">CMU-MOSI Sentiment</div>
-  <div class="tab" onclick="show(1)">MELD Emotion</div>
+  <div class="tab active" onclick="show(0)">Hybrid RAG &middot; Log Forensics</div>
+  <div class="tab" onclick="show(1)">DDI Risk Explorer</div>
+  <div class="tab" onclick="show(2)">Brain Tumor MRI</div>
+  <div class="tab" onclick="show(3)">MELD Emotion <span class="tab-status">asleep</span></div>
+  <div class="tab" onclick="show(4)">CMU-MOSI Sentiment <span class="tab-status">offline</span></div>
 </div>
 
-<p class="note" style="text-align:center;margin:0 auto 1rem">These demos run on free Hugging Face hardware. If a demo is asleep, it wakes up in about 30 seconds: keep the page open.</p>
+<p class="note" style="text-align:center;margin:0 auto 1rem">These demos run on free Hugging Face hardware. If a demo is asleep, it can take a minute to wake up: keep the page open.</p>
 
 <div class="panel active" id="p0">
   <div class="model-info">
-    <div class="info-chip"><strong>71.49M</strong> params</div>
-    <div class="info-chip">Acc <strong>80.06%</strong></div>
-    <div class="info-chip">F1 <strong>0.8012</strong></div>
-    <div class="info-chip">Text: DeBERTa · Audio: Whisper · Visual: ViT</div>
+    <div class="info-chip">MAP <strong>0.3359</strong> vs. 0.2955 BM25</div>
+    <div class="info-chip"><strong>+13.7%</strong> MAP over BM25</div>
+    <div class="info-chip"><strong>201</strong> held-out queries &middot; p &lt; 0.001</div>
+    <div class="info-chip">HDFS logs &middot; BM25 + BGE score fusion &middot; Qwen2.5-7B</div>
   </div>
   <div class="space-frame">
-    <iframe src="https://kareem-khaled-mosi-sentiment.hf.space" loading="lazy" title="CMU-MOSI Sentiment Demo"></iframe>
+    <iframe src="https://kareem-khaled-hybrid-rag-log-forensics.hf.space" loading="lazy" title="Hybrid RAG Log Forensics Demo"></iframe>
   </div>
-  <p class="note">Upload a video for real-time 3-class sentiment prediction with intensity scoring.</p>
+  <p class="note">Run a pre-generated SRE query to compare BM25, dense and hybrid retrieval, and read the incident summary written from the retrieved logs. <a href="https://github.com/kareemindata/hybrid-rag-log-forensics" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a href="writing/rag-significance.html">Write-up</a></p>
 </div>
 
 <div class="panel" id="p1">
+  <div class="model-info">
+    <div class="info-chip">Top-1 <strong>96.39%</strong> warm split</div>
+    <div class="info-chip">Top-1 <strong>64.14%</strong> held-out drugs</div>
+    <div class="info-chip">Macro-AUROC <strong>0.786</strong> TwoSides</div>
+    <div class="info-chip">Shared GINEConv encoder &middot; two heads</div>
+  </div>
+  <div class="space-frame">
+    <iframe src="https://kareem-khaled-ddi-risk-explorer.hf.space" loading="lazy" title="DDI Risk Explorer Demo"></iframe>
+  </div>
+  <p class="note">Enter two drugs as SMILES to get the predicted DrugBank interaction type and TwoSides side-effect scores. Research demo, not clinically validated. <a href="projects/ddi-risk-explorer/Demo.html">Guided story demo</a> &middot; <a href="writing/ddi-generalization-gap.html">Write-up</a></p>
+</div>
+
+<div class="panel" id="p2">
+  <div class="model-info">
+    <div class="info-chip">EfficientNet-B4 &middot; transfer learning</div>
+    <div class="info-chip">Healthy vs. tumor</div>
+    <div class="info-chip">Grad-CAM overlay</div>
+  </div>
+  <div class="space-frame">
+    <iframe src="https://kareem-khaled-brain-tumor-mri-detection.hf.space" loading="lazy" title="Brain Tumor MRI Classification Demo"></iframe>
+  </div>
+  <p class="note">Upload a brain MRI slice for a healthy/tumor prediction with a Grad-CAM overlay. For research and education only; not a diagnostic tool.</p>
+</div>
+
+<div class="panel" id="p3">
   <div class="model-info">
     <div class="info-chip"><strong>1.99M</strong> params</div>
     <div class="info-chip">Emotion <strong>62.87%</strong></div>
     <div class="info-chip">Sentiment <strong>68.93%</strong></div>
     <div class="info-chip">Audio: MFCC · Text: BERT · Visual: CNN</div>
   </div>
-  <div class="space-frame">
-    <iframe src="https://kareem-khaled-meld-emotion.hf.space" loading="lazy" title="MELD Emotion Demo"></iframe>
+  <div class="status-box">
+    <p class="status-title"><i class="fas fa-moon"></i> This demo is asleep</p>
+    <p>The free Hugging Face plan keeps only three demos running, so this one sleeps between visits. Opening it on Hugging Face may take a minute to wake it, and at busy times it may not start.</p>
+    <a class="status-btn" href="https://huggingface.co/spaces/kareem-khaled/meld-emotion" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Open the MELD demo on Hugging Face</a>
   </div>
-  <p class="note">Upload a video for 7-emotion classification + 3-class sentiment analysis.</p>
+  <p class="note">The demo takes a video and returns one of 7 emotions plus 3-class sentiment.</p>
+</div>
+
+<div class="panel" id="p4">
+  <div class="model-info">
+    <div class="info-chip"><strong>71.49M</strong> params</div>
+    <div class="info-chip">Acc <strong>80.06%</strong></div>
+    <div class="info-chip">F1 <strong>0.8012</strong></div>
+    <div class="info-chip">Text: DeBERTa · Audio: Whisper · Visual: ViT</div>
+  </div>
+  <div class="status-box">
+    <p class="status-title"><i class="fas fa-power-off"></i> Demo offline</p>
+    <p>The CMU-MOSI demo is offline for now. The results above come from the trained model. The code is private; a walkthrough is available on request.</p>
+    <a class="status-btn" href="mailto:kw.kareemwaly@gmail.com?subject=Request%20access%3A%20CMU-MOSI%20Multimodal%20Sentiment&amp;body=Hi%20Kareem%2C%0A%0AI%27d%20like%20to%20request%20a%20code%20walkthrough%20of%20the%20CMU-MOSI%20multimodal%20sentiment%20model%20referenced%20on%20your%20portfolio.%0A%0AThanks."><i class="fas fa-envelope"></i> Request a code walkthrough</a>
+  </div>
 </div>
 
 
