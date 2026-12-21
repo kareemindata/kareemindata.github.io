@@ -149,6 +149,18 @@ function show(i){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
 
   function region(panel){return panel.querySelector('.space-frame,.status-box');}
+  /* Every Space link and embed is derived from the panel's data-space, so moving a
+     demo to another account means editing that one attribute. */
+  function resync(panel){
+    var id=panel.dataset.space, sub=id.replace('/','-');
+    panel.querySelectorAll('a[href*="huggingface.co/spaces/"]').forEach(function(a){
+      a.href='https://huggingface.co/spaces/'+id;
+    });
+    panel.querySelectorAll('iframe[src*=".hf.space"]').forEach(function(f){
+      var want='https://'+sub+'.hf.space';
+      if(f.src.indexOf(want)!==0) f.src=want;
+    });
+  }
   function pill(i,text,live){
     var t=tabs[i]; if(!t) return;
     var s=t.querySelector('.tab-status');
@@ -171,7 +183,7 @@ function show(i){
     r.replaceWith(d);
   }
   function sleeping(panel,i){
-    var saved=panel.dataset.saved;
+    var saved=panel.dataset.savedKind==='asleep'?panel.dataset.saved:'';
     if(saved){ box(panel,saved); }
     else{
       box(panel,'<p class="status-title"><i class="fas fa-moon"></i> This demo is asleep</p>'+
@@ -199,8 +211,12 @@ function show(i){
     pill(i,'asleep',false);
   }
   panels.forEach(function(panel,i){
+    resync(panel);
     var r=region(panel);
-    if(r&&r.classList.contains('status-box')) panel.dataset.saved=r.innerHTML;  /* keep the written copy */
+    if(r&&r.classList.contains('status-box')){
+      panel.dataset.saved=r.innerHTML;
+      panel.dataset.savedKind=/asleep|fa-moon/i.test(r.innerHTML)?'asleep':'offline';
+    }
     fetch('https://huggingface.co/api/spaces/'+panel.dataset.space,{cache:'no-store'})
       .then(function(res){return res.ok?res.json():null;})
       .then(function(d){
@@ -209,7 +225,7 @@ function show(i){
         if(RUN[stage]){ embed(panel); pill(i,'live',true); }
         else if(WAKE[stage]){ sleeping(panel,i); }
         else{
-          if(!panel.dataset.saved){
+          if(panel.dataset.savedKind!=='offline'){
             box(panel,'<p class="status-title"><i class="fas fa-power-off"></i> Demo offline</p>'+
               '<p>This demo is not serving at the moment. The results above come from the trained model.</p>'+
               '<div class="status-acts"><a class="status-btn" href="https://huggingface.co/spaces/'+panel.dataset.space+
