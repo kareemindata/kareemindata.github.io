@@ -6,14 +6,16 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <title>Live Model Demos — Kareem Waly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#060a13;--card:#131b2e;--border:#1e293b;--accent:#1e6fff;--text:#e0e6f0;--text2:#8892a8;--muted:#4a5568}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+:root{--bg:#ffffff;--bg2:#f5f7fa;--card:#ffffff;--border:#e3e7ee;--accent:#1f4e9a;--text:#0f1b2d;--text2:#4a5568;--muted:#6b7280;--radius:10px;--font-mono:'JetBrains Mono',ui-monospace,monospace}
+[data-theme="dark"]{--bg:#060a13;--bg2:#0c1220;--card:#131b2e;--border:#1e293b;--accent:#3b82f6;--text:#e0e6f0;--text2:#8892a8;--muted:#64748b}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{color:var(--accent);text-decoration:none}
 .top-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:1px solid var(--border)}
 .top-bar h1{font-size:1.1rem;font-weight:600}
@@ -26,7 +28,7 @@ a{color:var(--accent);text-decoration:none}
 .panel{display:none;padding:1.5rem 2rem}
 .panel.active{display:block}
 .model-info{display:flex;gap:1.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
-.info-chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text2)}
+.info-chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.5rem 1rem;font-family:var(--font-mono);font-size:.78rem;color:var(--text2)}
 .info-chip strong{color:var(--accent)}
 .space-frame{width:100%;height:700px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
 .space-frame iframe{width:100%;height:100%;border:none}
